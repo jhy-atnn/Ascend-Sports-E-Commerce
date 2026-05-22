@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Ascend Sports</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="contact.css">
+</head>
+
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+            <div class="container">
+                <a class="navbar-brand" href="home.html">
+                    <img src="images/ascend logo.png" alt="Ascend Logo" height="30"
+                        class="d-inline-block align-text-top">
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+                        <li class="nav-item"><a class="nav-link" href="aboutpage.html">About</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="#">Contact Us</a></li>
+                    </ul>
+
+                    <div class="d-flex align-items-center">
+                        <a href="index.html" class="btn btn-login me-3">SIGN OUT</a>
+
+                        <button id="fav-btn" class="cart-btn me-3" aria-label="Open favourites">
+                            <i class="fas fa-heart"></i>
+                            <span id="fav-count" class="cart-count">0</span>
+                        </button>
+
+                        <button id="cart-btn" class="cart-btn" aria-label="Open cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span id="cart-count" class="cart-count">0</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <aside id="cart-sidebar" class="cart-sidebar" aria-hidden="true">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button id="close-cart" class="btn btn-light btn-lg p-0 ms-2"
+                style="width:48px; height:48px; border-radius:50%;" aria-label="Close cart">
+                <i class="fas fa-times fa-2x"></i>
+            </button>
+        </div>
+        <div id="cart-items" class="cart-items"></div>
+        <div class="cart-footer">
+            <div class="cart-summary">
+                <div>Subtotal</div>
+                <div id="cart-subtotal">₱ 0.00</div>
+            </div>
+            <button onclick="goToCheckout()" id="checkout-btn" class="checkout-btn"
+                href="checkout.html">Checkout</button>
+            <button id="clear-cart" class="clear-cart">Clear Cart</button>
+        </div>
+    </aside>
+
+    <aside id="fav-sidebar" class="cart-sidebar" aria-hidden="true">
+        <div class="cart-header">
+            <h3>Your Favourites</h3>
+            <button id="close-fav" class="btn btn-light btn-lg p-0 ms-2"
+                style="width:48px; height:48px; border-radius:50%;" aria-label="Close favourites">
+                <i class="fas fa-times fa-2x"></i>
+            </button>
+        </div>
+        <div id="fav-items" class="cart-items">
+        </div>
+        <div class="cart-footer">
+            <button id="clear-fav" class="clear-cart">Clear Favourites</button>
+        </div>
+    </aside>
+
+    <div id="cart-notification" class="cart-notification">✅ Added to cart!</div>
+    <div id="fav-notification" class="cart-notification">❤️ Added to favourites!</div>
+
+    <div class="space-content"></div>
+
+    <div class="container">
+        <div class="contact-container bg-white">
+            <h2 class="contact-header text-center text-dark mb-4 pb-2">CONTACT US</h2>
+            <div class="row">
+                <div class="col-lg-8">
+                    <form id="mainContactForm" action="">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <input type="text" name="name" class="form-control" placeholder=" Name"
+                                        id="contactName">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <div class="input-group">
+                                        <input id="contactEmailInput" type="email" name="email" class="form-control"
+                                            required placeholder=" Email">
+                                        <img id="btnValidateContactEmail" src="images/validate.png"
+                                            class="btn-validate-img" alt="Validate Email">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" name="subject" placeholder="Subject" class="form-control" required
+                                id="contactSubject">
+                        </div>
+                        <div class="form-group">
+                            <textarea name="message" class="form-control" placeholder="Your Message" rows="6"
+                                id="contactMessage"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="fileUpload" class="form-label" style="font-weight: 500;">Upload Product
+                                Image</label>
+                            <input class="form-control" type="file" id="fileUpload" name="Upload">
+                        </div>
+                        <button type="submit" class="btn-main mb-3 py-2 btn-dark ">Submit</button>
+
+                    </form>
+                </div>
+                <div class="col-lg-4">
+                    <div class="contact-info bg-dark text-white rounded p-4">
+                        <h3 class="mb-3 pb-2">Contact Info</h3>
+                        <div class="contact-info-item d-flex mb-2">
+                            <div class="contact-info-icon text-white me-2 fs-5">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h5>Location</h5>
+                                <p>Sports Avenue, Calamba City, Laguna, Philippines</p>
+                            </div>
+                        </div>
+                        <div class="contact-info-item d-flex mb-2">
+                            <div class="contact-info-icon text-white me-2 fs-5">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <h5>Phone</h5>
+                                <p>+63 912 345 6789</p>
+                            </div>
+                        </div>
+                        <div class="contact-info-item d-flex mb-2">
+                            <div class="contact-info-icon text-white me-2 fs-5">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h5>Email</h5>
+                                <p>ascendsports@gmail.com</p>
+                            </div>
+                        </div>
+                        <div class="social-icons mt-4">
+                            <a href="https://web.facebook.com/jhody.mesina.atinon/"><i
+                                    class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="https://www.instagram.com/jhy_atnn/"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <br><br>
+    <h6>
+        "Ascend is more than a brand; it’s a commitment to elevating every athlete’s journey."
+    </h6>
+    <br><br><br><br>
+
+    <div id="submitModalBackdrop" class="modal-backdrop-custom">
+        <div id="submitModalContent" class="modal-content-custom" onclick="event.stopPropagation();">
+            <p>Thank you for reaching Ascend Sports Official!</p>
+            <p>Your concern will be further assessed.<br><br>Rest assured that we will come back to you as soon as
+                possible.</p>
+            <small>(Click anywhere outside this box to close)</small>
+        </div>
+    </div>
+
+    <footer>
+        <div class="row">
+            <div class="col-lg-3 col-md-6 mb-4 footer-col">
+                <h4>Service</h4>
+                <ul>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="shipping.html">Shipping</a></li>
+                    <li><a href="returns.html">Returns Policy</a></li>
+                    <li><a href="faq.html">FAQ Policy</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4 footer-col">
+                <h4>Sizing Guides</h4>
+                <ul>
+                    <li><a href="shoesize.html">Size & Fit Guide</a></li>
+                    <li><a href="shoesize.html">How to Measure Your Shoe Size</a></li>
+                    <li><a href="pronation.html">Pronation Guide</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4 footer-col">
+                <h4>About</h4>
+                <ul>
+                    <li><a href="aboutpage.html">About ASCEND</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4 footer-col footer-logo">
+                <a href="#"><img src="images/ascend logo.png" alt="Ascend Logo"></a>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12">
+                <div class="copyright">
+                    <a href="https://www.asics.com/ph/en-ph/" target="_blank"
+                        style="color: inherit; text-decoration: none;">
+                        &copy; All rights reserved to the Official website of ASICS
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <a href="#" id="scrollTopBtn" class="opacity-0 invisible" aria-label="Scroll to top">
+
+        <!-- SVG Chevron Icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5" />
+        </svg>
+    </a>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="products-data.js"></script>
+    <script src="cart.js"></script>
+    <script src="favourites.js"></script>
+    <script src="notifications.js"></script>
+    <script src="animation.js"></script>
+
+    <script src="shop.js"></script>
+
+    <script>
+        // Get the 'validate' image
+        const btnEmail = document.getElementById('btnValidateContactEmail');
+
+        // Add a click event listener to the image
+        btnEmail.addEventListener('click', () => {
+            // Get the email input's value
+            const adr = document.getElementById('contactEmailInput').value;
+
+            // Regex pattern for email validation
+            const pattern = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
+
+            // Test the email value against the pattern
+            if (!pattern.test(adr)) {
+                // If the email is invalid, show an alert
+                alert('Invalid Email Address');
+            } else {
+                // If the email is valid, show a success alert
+                alert('Email is valid!');
+            }
+        });
+    </script>
+    <script>
+        // Get the form and the modal elements
+        const mainForm = document.getElementById('mainContactForm');
+        const modalBackdrop = document.getElementById('submitModalBackdrop');
+
+        // 1. Show modal on form submit
+        mainForm.addEventListener('submit', (event) => {
+            // Prevent the form from actually submitting (reloading the page)
+            event.preventDefault();
+
+            // Show the modal with a flex display
+            modalBackdrop.style.display = 'flex';
+
+            // Clear the form fields
+            document.getElementById('contactName').value = '';
+            document.getElementById('contactEmailInput').value = '';
+            document.getElementById('contactSubject').value = '';
+            document.getElementById('contactMessage').value = '';
+            document.getElementById('fileUpload').value = ''; // Clear file input
+        });
+
+        // 2. Hide modal when clicking the backdrop (anywhere)
+        modalBackdrop.addEventListener('click', () => {
+            modalBackdrop.style.display = 'none';
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details | ASCEND</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="products.css">
+</head>
+
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+            <div class="container">
+                <a class="navbar-brand" href="home.html">
+                    <img src="images/ascend logo.png" alt="Ascend Logo" height="30"
+                        class="d-inline-block align-text-top">
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="shop.html">Shop</a></li>
+                        <li class="nav-item"><a class="nav-link" href="aboutpage.html">About</a></li>
+                        <li class="nav-item"><a class="nav-link" href="shop.html">Sports</a></li>
+                    </ul>
+
+                    <div class="d-flex align-items-center">
+                        <form class="search-form d-none d-md-flex" onsubmit="return false;">
+                            <input id="site-search" type="text" class="form-control" placeholder="Search products...">
+                            <button id="clear-search" type="button"><i class="fas fa-times"></i></button>
+                        </form>
+
+                        <a href="index.html" class="btn btn-login me-3">SIGN OUT</a>
+
+                        <button id="fav-btn" class="cart-btn me-3" aria-label="Open favourites">
+                            <i class="fas fa-heart"></i>
+                            <span id="fav-count" class="cart-count">0</span>
+                        </button>
+
+                        <button id="cart-btn" class="cart-btn" aria-label="Open cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span id="cart-count" class="cart-count">0</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+
+
+    <aside id="cart-sidebar" class="cart-sidebar" aria-hidden="true">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button id="close-cart" class="btn btn-light btn-lg p-0 ms-2"
+                style="width:48px; height:48px; border-radius:50%;" aria-label="Close cart">
+                <i class="fas fa-times fa-2x"></i>
+            </button>
+        </div>
+        <div id="cart-items" class="cart-items"></div>
+        <div class="cart-footer">
+            <div class="cart-summary">
+                <div>Subtotal</div>
+                <div id="cart-subtotal">₱ 0.00</div>
+            </div>
+
+            <button onclick="goToCheckout()" id="checkout-btn" class="checkout-btn"
+                href="checkout.html">Checkout</button>
+            <button id="clear-cart" class="clear-cart">Clear Cart</button>
+        </div>
+    </aside>
+
+    <aside id="fav-sidebar" class="cart-sidebar" aria-hidden="true">
+        <div class="cart-header">
+            <h3>Your Favourites</h3>
+            <button id="close-fav" class="btn btn-light btn-lg p-0 ms-2"
+                style="width:48px; height:48px; border-radius:50%;" aria-label="Close favourites">
+                <i class="fas fa-times fa-2x"></i>
+            </button>
+        </div>
+        <div id="fav-items" class="cart-items">
+        </div>
+        <div class="cart-footer">
+            <button id="clear-fav" class="clear-cart">Clear Favourites</button>
+        </div>
+    </aside>
+
+    <div id="cart-notification" class="cart-notification">
+        <i class="fa-solid fa-check-circle me-2"></i> Added to Cart
+    </div>
+
+    <div id="fav-notification" class="cart-notification" style="bottom: 90px;">
+        ❤️ Added to favourites!
+    </div>
+
+
+    <div class="random-space">
+
+
+        <main class="container py-5 mt-5">
+            <div class="row mb-3">
+                <div class="col-12">
+                    <button id="back-to-shop" class="return-btn" onclick="window.location.href='shop.html'">← Return to
+                        Shop</button>
+                </div>
+            </div>
+            <div class="row g-5 align-items-start product-detail">
+
+                <div class="col-lg-6 d-flex flex-column flex-lg-row">
+                    <div class="product-thumbs"></div>
+
+                    <div class="product-main flex-grow-1 text-center">
+                        <img id="product-image" src="" class="img-fluid rounded-4 shadow-sm" alt="Product">
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <h3 id="product-title" class="fw-bold mb-2"></h3>
+                    <p id="product-category" class="text-primary mb-1"></p>
+                    <h4 id="product-price" class="fw-semibold mb-3"></h4>
+
+                    <div class="mb-3">
+                        <h6 class="fw-bold mb-2">Select Size</h6>
+                        <div class="d-flex flex-wrap gap-2">
+                            <button class="btn btn-outline-secondary size-btn">US 7</button>
+                            <button class="btn btn-outline-secondary size-btn">US 7.5</button>
+                            <button class="btn btn-outline-secondary size-btn">US 8</button>
+                            <button class="btn btn-outline-secondary size-btn">US 8.5</button>
+                            <button class="btn btn-outline-secondary size-btn">US 9</button>
+
+                            <p id="stock-display" class="small text-muted mt-2">Please select a size to see stock.</p>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="qty" class="fw-bold me-2">Quantity:</label>
+                        <input id="qty" type="number" min="1" value="1" class="form-control d-inline-block"
+                            style="width: 80px;">
+                    </div>
+
+                    <div class="d-grid d-sm-flex gap-2 mb-4">
+                        <button id="add-to-cart" class="btn btn-dark rounded-pill px-4 py-2">
+                            <i class="fa-solid fas fa-shopping-cart me-2"></i> Add to Cart
+                        </button>
+                        <button id="favourite" class="btn btn-outline-dark rounded-pill px-4 py-2">
+                            <i class="fa-regular fa-heart me-2"></i> Favourite
+                        </button>
+                    </div>
+
+                    <p id="product-desc" class="lead mb-3"></p>
+
+                    <ul class="list-unstyled small">
+                        <li><strong>Color:</strong> Multi</li>
+                        <li><strong>Style:</strong> AS1234-001</li>
+                        <li><strong>Made in:</strong> Philippines</li>
+                    </ul>
+
+                    <div class="accordion mt-4" id="productDetails"></div>
+                </div>
+            </div>
+        </main>
+
+    </div>
+
+
+    <footer>
+        <div class="row">
+            <div class="col-lg-3 col-md-6 mb-4 footer-col">
+                <h4>Service</h4>
+                <ul>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="shipping.html">Shipping</a></li>
+                    <li><a href="returns.html">Returns Policy</a></li>
+                    <li><a href="faq.html">FAQ Policy</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4 footer-col">
+                <h4>Sizing Guides</h4>
+                <ul>
+                    <li><a href="shoesize.html">Size & Fit Guide</a></li>
+                    <li><a href="shoesize.html">How to Measure Your Shoes Size</a></li>
+                    <li><a href="pronation.html">Pronation Guide</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4 footer-col">
+                <h4>About</h4>
+                <ul>
+                    <li><a href="aboutpage.html">About ASCEND</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4 footer-col footer-logo">
+                <a href="#"><img src="images/ascend logo.png" alt="Ascend Logo"></a>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12">
+                <div class="copyright">
+                    <a href="https://www.asics.com/ph/en-ph/" target="_blank"
+                        style="color: inherit; text-decoration: none;">
+                        &copy; All rights reserved to the Official website of ASICS
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="products-data.js"></script>
+
+    <script src="cart.js"></script>
+    <script src="favourites.js"></script>
+    <script src="notifications.js"></script>
+
+    <script src="shop.js"></script>
+
+    <script src="products.js"></script>
+</body>
+
+</html>
+</body>
+
+</html>

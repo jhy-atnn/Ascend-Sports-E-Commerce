@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="checkout.css">
+
+</head>
+
+<body>
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+      <div class="container">
+        <a class="navbar-brand" href="home.html">
+          <img src="images/ascend logo.png" alt="Ascend Logo" height="30" class="d-inline-block align-text-top">
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav me-auto">
+            <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+            <li class="nav-item"><a class="nav-link" href="aboutpage.html">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          </ul>
+
+          <div class="d-flex align-items-center">
+            <form class="search-form d-none d-md-flex" onsubmit="return false;">
+              <input id="site-search" type="text" class="form-control" placeholder="Search products...">
+              <button id="clear-search" type="button"><i class="fas fa-times"></i></button>
+            </form>
+
+            <a href="index.html" class="btn btn-login me-3">SIGN OUT</a>
+
+            <button id="fav-btn" class="cart-btn me-3" aria-label="Open favourites">
+              <i class="fas fa-heart"></i>
+              <span id="fav-count" class="cart-count">0</span>
+            </button>
+
+            <button id="cart-btn" class="cart-btn" aria-label="Open cart">
+              <i class="fas fa-shopping-cart"></i>
+              <span id="cart-count" class="cart-count">0</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <aside id="cart-sidebar" class="cart-sidebar" aria-hidden="true">
+    <div class="cart-header">
+      <h3>Your Cart</h3>
+      <button id="close-cart" class="btn btn-light btn-lg p-0 ms-2" style="width:48px; height:48px; border-radius:50%;"
+        aria-label="Close cart">
+        <i class="fas fa-times fa-2x"></i>
+      </button>
+    </div>
+    <div id="cart-items" class="cart-items"></div>
+    <div class="cart-footer">
+      <div class="cart-summary">
+        <div>Subtotal</div>
+        <div id="cart-subtotal">₱ 0.00</div>
+      </div>
+      <button onclick="goToCheckout()" id="checkout-btn" class="checkout-btn" href="checkout.html">Checkout</button>
+      <button id="clear-cart" class="clear-cart">Clear Cart</button>
+    </div>
+  </aside>
+
+  <aside id="fav-sidebar" class="cart-sidebar" aria-hidden="true">
+    <div class="cart-header">
+      <h3>Your Favourites</h3>
+      <button id="close-fav" class="btn btn-light btn-lg p-0 ms-2" style="width:48px; height:48px; border-radius:50%;"
+        aria-label="Close favourites">
+        <i class="fas fa-times fa-2x"></i>
+      </button>
+    </div>
+    <div id="fav-items" class="cart-items">
+    </div>
+    <div class="cart-footer">
+      <button id="clear-fav" class="clear-cart">Clear Favourites</button>
+    </div>
+  </aside>
+
+  <div id="cart-notification" class="cart-notification">✅ Added to cart!</div>
+
+  <div id="fav-notification" class="cart-notification">❤️ Added to favourites!</div>
+
+  <div class="space-content"></div>
+
+  <main class="container checkout-container">
+    <form id="checkout-form" action="/process_payment" method="get">
+      <!-- === ROW 1: DELIVERY ADDRESS (FULL WIDTH) === -->
+      <div class="row g-4">
+        <div class="col-12">
+          <section class="delivery-section card p-4 mb-3">
+            <h5><i class="fa-solid fa-location-dot text-warning"></i> Delivery Address</h5>
+            <div class="row g-3 mt-1">
+              <div class="col-md-6"> <label class="form-label">Full Name</label>
+                <input type="text" name="customer_name" id="customer_name" class="form-control" value="Jhody Atinon"
+                  required>
+              </div>
+              <div class="col-md-6"> <label class="form-label">Contact Number</label>
+                <input type="text" name="customer_phone" id="customer_phone" class="form-control"
+                  value="+63 997 682 9526" required>
+              </div>
+              <div class="col-md-12">
+                <label class="form-label">Address</label>
+                <textarea name="customer_address" id="customer_address" rows="2" class="form-control"
+                  required>A. Bonifacio Street, Sto. Tomas 4234 Sto. Tomas Batangas · 8.4 km</textarea>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- === ROW 2: PRODUCTS AND SUMMARY === -->
+      <div class="row g-4">
+        <!-- Col 1: Products & Message -->
+        <div class="col-lg-7">
+          <section class="order-section card p-4 mb-3">
+            <h5>Products Ordered</h5>
+            <div id="checkout-items"></div>
+            <input type="hidden" name="order_data" id="order_data">
+          </section>
+
+          <section class="message-section card p-4">
+            <h6>Message for Seller</h6>
+            <textarea name="message" rows="3" class="form-control" placeholder="Optional message..."></textarea>
+          </section>
+        </div>
+
+        <!-- Col 2: Summary -->
+        <div class="col-lg-5">
+          <!-- REMOVED 'sticky-top' and 'style' -->
+          <section class="summary-section card p-4">
+            <div class="mb-3"> <label class="form-label fw-bold">Confirm Delivery Location</label>
+              <iframe
+                src="https://maps.google.com/maps?width=600&height=400&hl=en&q=polytechnic%20university%20of%20the%20philippines%20sto%20tomas&t=&z=14&ie=UTF8&iwloc=B&output=embed"
+                allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+              </iframe>
+            </div>
+
+            <div class="mb-3"> <label for="delivery_time" class="form-label fw-bold">Preferred Delivery Time</label>
+              <input type="time" name="delivery_time" id="delivery_time" class="form-control">
+            </div>
+
+            <div class="mt-3">
+              <label for="payment-method" class="form-label fw-bold">Payment Method</label>
+              <select name="payment_method" id="payment-method" class="form-select" required>
+                <option value="">Select a method</option>
+                <option value="cod">Cash on Delivery</option>
+                <option value="gcash">GCash</option>
+                <option value="card">Credit/Debit Card</option>
+              </select>
+            </div>
+
+            <div class="d-flex justify-content-between mt-4">
+              <span>Merchandise Subtotal</span>
+              <span id="subtotal">₱0.00</span>
+            </div>
+            <div class="d-flex justify-content-between">
+              <span>Shipping Fee</span>
+              <span id="shipping">₱50.00</span>
+            </div>
+            <hr>
+            <div class="d-flex justify-content-between fw-bold fs-5 mb-2">
+              <span>Total Payment</span>
+              <span id="total">₱0.00</span>
+            </div>
+
+            <button id="place-order" type="submit" class="btn btn-warning w-100 mt-3">Place Order</button>
+          </section>
+        </div>
+      </div>
+    </form>
+  </main>
+
+  <div id="thankyou-modal" class="thankyou-modal">
+    <div class="thankyou-content">
+      <h4><strong>Thank you for Shopping with Ascend!</strong></h4>
+      <p>Your product will be assessed and checked for quality control and will be delivered to you in <br>
+        <strong><br>6
+          to 7
+          Philippine working days. <br>15 to 30 International working days.</strong>
+      </p>
+      <p>Thank you for choosing your Comfort!</p>
+      <small class="text-muted">(Click anywhere to return to the Shop)</small>
+    </div>
+  </div>
+  <footer>
+    <div class="row">
+      <div class="col-lg-3 col-md-6 mb-4 footer-col">
+        <h4>Service</h4>
+        <ul>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="shipping.html">Shipping</a></li>
+          <li><a href="returns.html">Returns Policy</a></li>
+          <li><a href="faq.html">FAQ Policy</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3 col-md-6 mb-4 footer-col">
+        <h4>Sizing Guides</h4>
+        <ul>
+          <li><a href="shoesize.html">Size & Fit Guide</a></li>
+          <li><a href="shoesize.html">How to Measure Your Shoe Size</a></li>
+          <li><a href="pronation.html">Pronation Guide</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3 col-md-6 mb-4 footer-col">
+        <h4>About</h4>
+        <ul>
+          <li><a href="aboutpage.html">About ASCEND</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3 col-md-6 mb-4 footer-col footer-logo">
+        <a href="#"><img src="images/ascend logo.png" alt="Ascend Logo"></a>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-12">
+        <div class="copyright">
+          <a href="https://www.asics.com/ph/en-ph/" target="_blank" style="color: inherit; text-decoration: none;">
+            © All rights reserved to the Official website of ASICS
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <a href="#" id="scrollTopBtn" class="opacity-0 invisible" aria-label="Scroll to top">
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5" />
+    </svg>
+  </a>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="cart.js"></script>
+
+  <script src="favourites.js"></script>
+  <script src="notifications.js"></script>
+  <script src="animation.js" defer></script>
+
+  <script src="shop.js"></script>
+
+  <script src="checkout.js"></script>
+</body>
+
+</html>

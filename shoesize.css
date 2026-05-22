@@ -1,0 +1,585 @@
+/* ===== Reset & Variables ===== */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+/* Import custom font from aboutpage.css */
+@font-face {
+  font-family: 'NikeFutura';
+  src: url('fonts/nike_futura_cn-xb.ttf') format('truetype');
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #ffffff;
+  color: #222;
+  /* ===== Global Fluid Font Size (from shop.css) ===== */
+  font-size: clamp(0.875rem, 0.8rem + 0.5vw, 1.0625rem);
+}
+
+
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  z-index: 1000;
+  padding: 0;
+}
+
+header.scrolled {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  transition: all 0.25s ease;
+}
+
+.navbar {
+  background-color: var(--white);
+  box-shadow: var(--shadow);
+  padding: 15px 0;
+}
+
+.navbar-brand img {
+  margin: 0;
+  padding-bottom: 15px;
+  height: 3.5rem;
+}
+
+.nav-link {
+  color: var(--dark-text);
+  font-weight: 500;
+  margin: 0 10px;
+  transition: all 0.3s;
+}
+
+.nav-link.active,
+.nav-link:focus,
+.nav-link:hover {
+  color: #f9c300 !important;
+}
+
+.btn-login {
+  background-color: #f9c300;
+  color: #121212;
+  border-radius: 100px;
+  padding: 8px 20px;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+
+.btn-login:hover {
+  background-color: #f5b400;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.search-form {
+  position: relative;
+  margin-right: 15px;
+}
+
+.search-form input {
+  border-radius: 30px;
+  padding-left: 20px;
+  border: 1px solid #e0e0e0;
+}
+
+.search-form button {
+  position: absolute;
+  right: 5px;
+  top: 5px;
+  background: var(--primary-gold);
+  border: none;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  color: var(--dark-text);
+}
+
+.cart-btn {
+  background: none;
+  border: none;
+  position: relative;
+}
+
+.cart-btn:hover {
+  color: #f9c300;
+}
+
+/* ✅ MODIFIED: Synced cart count with shop.css */
+.cart-count {
+  position: absolute;
+  top: -9px;
+  right: -12px;
+  background-color: red;
+  color: rgb(255, 255, 255);
+  border-radius: 50%;
+  width: 17px;
+  height: 18px;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+/* ✅ MODIFIED: Synced icon size with shop.css */
+.cart-btn .fa-shopping-cart,
+.cart-btn .fa-heart {
+  font-size: 1rem;
+  color: #222;
+}
+
+
+/* =================================== */
+/* 2. CART SIDEBAR (from shop.css)     */
+/* =================================== */
+.cart-sidebar {
+  position: fixed;
+  right: -420px;
+  top: 0;
+  width: 420px;
+  height: 100vh;
+  background: #fff;
+  box-shadow: -16px 0 40px rgba(0, 0, 0, 0.12);
+  transition: right .28s ease;
+  z-index: 9998;
+  display: flex;
+  flex-direction: column;
+}
+
+.cart-sidebar.open {
+  right: 0;
+}
+
+.cart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px;
+  border-bottom: 1px solid #eee;
+}
+
+.cart-items {
+  padding: 16px;
+  overflow: auto;
+  flex: 1;
+}
+
+.cart-footer {
+  padding: 16px;
+  border-top: 1px solid #eee;
+}
+
+.cart-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+  align-items: flex-start;
+}
+
+.cart-thumb {
+  width: 78px;
+  height: 78px;
+  object-fit: contain;
+  /* ✅ Changed from cover to contain */
+  border-radius: 8px;
+}
+
+.cart-info {
+  flex: 1;
+}
+
+.cart-title {
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.cart-price {
+  font-size: 0.95rem;
+  color: #f90000;
+  margin-bottom: 6px;
+}
+
+.cart-controls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.cart-controls button {
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: #f2f2f2;
+  border: 0;
+  cursor: pointer;
+}
+
+.qty-input {
+  width: 56px;
+  padding: 6px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  text-align: center;
+}
+
+.checkout-btn {
+  background: #f5b400;
+  color: #fff;
+  padding: 12px;
+  border-radius: 10px;
+  border: 0;
+  width: 100%;
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+
+.clear-cart {
+  background: transparent;
+  border: 1px solid #ccc;
+  padding: 10px;
+  border-radius: 8px;
+  width: 100%;
+}
+
+.close-cart {
+  background: transparent;
+  border: 0;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* NOTIFICATION (from shop.css) */
+.cart-notification {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background-color: #111;
+  color: #fff;
+  font-weight: 500;
+  padding: 12px 20px;
+  border-radius: 50px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(20px);
+  transition: all 0.3s ease-in-out;
+  z-index: 9999;
+}
+
+.cart-notification.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+/* This creates space for the fixed header */
+.space-content {
+  margin-top: 100px;
+  margin-bottom: 5vh;
+}
+
+
+/* =================================== */
+/* 3. SHOE SIZE PAGE CONTENT STYLES    */
+/* =================================== */
+
+.intro {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  /* Padding is now on .container */
+  margin-top: 0;
+  /* space-content handles this */
+  margin-bottom: 2rem;
+}
+
+.intro-text h3 {
+  font-family: 'NikeFutura', sans-serif;
+  color: #f9c300;
+  font-size: clamp(2.5rem, 8vw, 4rem);
+  font-weight: 600;
+  margin: 2rem 0 3rem 0;
+  letter-spacing: 2px;
+  margin-top: 50px;
+}
+
+.intro-text p {
+  font-size: 1rem;
+  color: #333;
+}
+
+/* table section */
+.size-chart {
+  max-width: 100%;
+  /* Allow it to be full width */
+  margin: auto;
+  margin-bottom: 5rem;
+}
+
+.size-chart h5 {
+  color: #f9c300;
+  font-size: 1.2rem;
+  margin: 30px 0 10px;
+  border-bottom: 2px solid #e3e3e3;
+  padding-bottom: 5px;
+  font-weight: 600;
+}
+
+/* === NEW RULES FOR EQUAL COLUMNS === */
+.size-chart table {
+  table-layout: fixed;
+  width: 100%;
+  /* Ensure table takes full width of its container */
+}
+
+.size-chart th,
+.size-chart td {
+  width: 25%;
+  text-align: center;
+  /* Center-align headers and data for a cleaner look */
+  word-wrap: break-word;
+  /* Handle any unexpected long content */
+}
+
+/* Removed old table styles, Bootstrap .table classes handle it */
+
+
+/* Print Notice */
+#printNotice {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.8);
+  color: #000;
+  font-size: 24px;
+  font-weight: 600;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  backdrop-filter: blur(4px);
+}
+
+/* =================================== */
+/* 4. FOOTER (from shop.css)           */
+/* =================================== */
+footer {
+  margin-top: auto;
+  background-color: #1c1c1c;
+  padding: 40px 10%;
+  border-radius: 30px 30px 0 0;
+}
+
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+.footer-col h4 {
+  position: relative;
+  margin-bottom: 18px;
+  margin-top: 0;
+  font-size: 22px;
+  font-weight: 500;
+  color: #f9c300;
+  text-transform: capitalize;
+}
+
+.footer-col h4::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -10px;
+  height: 2px;
+  width: 40px;
+  background-color: #ffffff;
+}
+
+.footer-col ul {
+  padding-left: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.footer-col li {
+  margin-bottom: 8px;
+}
+
+.footer-col li a {
+  font-size: 16px;
+  text-transform: capitalize;
+  text-decoration: none;
+  color: #ffffff;
+  display: block;
+  transition: all 0.3s ease;
+}
+
+.footer-col li a:hover {
+  color: #f9c300;
+  padding-left: 8px;
+}
+
+.footer-logo img {
+  width: 200px;
+  height: auto;
+  display: block;
+  margin-left: auto;
+}
+
+.copyright {
+  width: 100%;
+  color: #f9c300;
+  margin-top: 20px;
+}
+
+
+/* SCROLL-UP */
+#scrollTopBtn {
+  /* Positioning */
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  background-color: #f9c300;
+  color: #ffffff;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease-in-out;
+}
+
+#scrollTopBtn:hover {
+  background-color: #e0b000;
+  /* Darker hover color */
+}
+
+#scrollTopBtn svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.opacity-0 {
+  opacity: 0;
+}
+
+.invisible {
+  visibility: hidden;
+}
+
+.opacity-100 {
+  opacity: 1;
+}
+
+.visible {
+  visibility: visible;
+}
+
+/* =================================== */
+/* 5. RESPONSIVE MEDIA QUERIES         */
+/* =================================== */
+
+@media (max-width: 991.98px) {
+  .footer-logo img {
+    margin-left: 0;
+    /* Align logo left on tablet */
+  }
+}
+
+@media (max-width: 768px) {
+
+  /* --- Cart Sidebar (Responsive) --- */
+  .cart-sidebar {
+    width: 100%;
+    right: -100%;
+  }
+
+  /* --- Shoe Size Content (Responsive) --- */
+  .intro {
+    padding: 0 10px;
+    /* Add horizontal padding on mobile */
+  }
+
+  .size-chart {
+    width: 100%;
+    /* Use full width */
+  }
+
+  /* Bootstrap's .table-responsive will handle scrolling */
+
+  /* Adjust font size for better readability on small screens */
+  .size-chart th,
+  .size-chart td {
+    font-size: 0.85rem;
+    padding: 8px 5px;
+  }
+}
+
+@media(max-width: 740px) {
+
+  /* --- Footer (Responsive) --- */
+  .footer-col {
+    width: 50%;
+    margin-bottom: 30px;
+    text-align: left;
+    /* Match shop.css */
+  }
+
+  .footer-col h4::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -10px;
+    height: 2px;
+    width: 40px;
+    background-color: #ffffff;
+  }
+
+  .footer-col ul {
+    text-align: left;
+    /* Match shop.css */
+  }
+}
+
+@media(max-width: 555px) {
+
+  /* --- Footer (Responsive) --- */
+  .footer-col {
+    width: 100%;
+  }
+
+  /* Make table text even smaller */
+  .size-chart th,
+  .size-chart td {
+    font-size: 0.75rem;
+  }
+}
+
+/* =================================== */
+/* 6. ✅ NEW RULE FOR ICON HOVER         */
+/* =================================== */
+.cart-btn:hover .fa-shopping-cart,
+.cart-btn:hover .fa-heart {
+  color: #f9c300;
+  /* This makes the icons turn gold on hover */
+}

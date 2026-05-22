@@ -1,0 +1,213 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+/* ========== GLOBAL STYLES ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    color: #fff;
+    background-color: #000;
+    overflow-x: hidden;
+}
+
+/* ========== SURVEY WRAPPER ========== */
+.survey-wrapper {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    margin-top: 10rem;
+    margin-bottom: 10rem;
+}
+
+/* The background video */
+.video-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.video-container video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(70%) blur(3px);
+}
+
+/* The content on top of the video */
+.survey-wrapper .content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+
+/* ========== CARD (Glassmorphism) ========== */
+.survey-card {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 25px;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+    padding: 2.5rem;
+    transition: all 0.3s ease;
+}
+
+.survey-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+}
+
+/* ========== TEXT & COLORS ========== */
+.gold-text {
+    color: #f9c300;
+    font-weight: 600;
+}
+
+.white-text {
+    color: #fdfdfd;
+}
+
+legend {
+    font-weight: 600;
+    color: #f9c300;
+    margin-bottom: 0.5rem;
+}
+
+/* ========== FORM ELEMENTS ========== */
+fieldset {
+    border: none;
+    margin-bottom: 1.5rem;
+}
+
+.form-control,
+.form-select {
+    background: rgba(255, 255, 255, 0.15);
+    border: none;
+    border-radius: 50px;
+    color: #fff;
+    padding: 10px 20px;
+    transition: background 0.3s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+    background: rgba(255, 255, 255, 0.25);
+    box-shadow: none;
+    color: #fff;
+}
+
+.form-check-label {
+    color: #fff;
+}
+
+/* ===== Color Picker Row ===== */
+.color-section {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.shoe-preview {
+    text-align: center;
+    margin-top: 18px;
+}
+
+#shoe-svg {
+    width: 240px;
+    height: auto;
+    transition: transform .28s ease, filter .28s ease;
+}
+
+#shoe-svg:hover {
+    transform: scale(1.04);
+    filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.35));
+}
+
+.form-control-color {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: none;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+/* ========== SHOE PREVIEW ========== */
+.shoe-preview {
+    text-align: center;
+    margin-top: 20px;
+}
+
+#shoe-svg {
+    transition: transform 0.3s ease, filter 0.3s ease;
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.15));
+}
+
+#shoe-svg:hover {
+    transform: scale(1.05);
+    filter: drop-shadow(0 0 15px rgba(249, 195, 0, 0.6));
+}
+
+/* ========== BUTTONS ========== */
+.btn-dark {
+    border-radius: 30px;
+    background-color: #f9c300;
+    border: none;
+    color: #222;
+    font-weight: 600;
+    transition: 0.3s ease;
+    padding: 10px 30px;
+}
+
+.btn-dark:hover {
+    background-color: #f5b400;
+    transform: scale(1.05);
+}
+
+/* ========== FOOTER ========== */
+footer {
+    text-align: center;
+    padding: 40px;
+    background: rgba(0, 0, 0, 0.3);
+    color: #f9c300;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    margin-top: 80px;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+    .survey-card {
+        padding: 1.5rem;
+    }
+
+    .color-section {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .form-control-color {
+        width: 40px;
+        height: 40px;
+    }
+
+    #shoe-svg {
+        width: 180px;
+        height: 180px;
+    }
+}

@@ -1,0 +1,686 @@
+/* ===== Reset & Variables ===== */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+/* Import custom font from aboutpage.css */
+@font-face {
+  font-family: 'NikeFutura';
+  src: url('fonts/nike_futura_cn-xb.ttf') format('truetype');
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+/* Updated body style to match aboutpage.css */
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #1c1c1c;
+  color: #cfcfcf;
+  /* Light text color for dark background */
+  font-size: clamp(0.875rem, 0.8rem + 0.5vw, 1.0625rem);
+}
+
+/* =================================== */
+/* 1. HEADER & NAVBAR (from aboutpage.css) */
+/* =================================== */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: #1c1c1c;
+  /* Dark header background */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  z-index: 1000;
+  padding: 0;
+}
+
+header.scrolled {
+  box-shadow: 0 4px 20px rgba(237, 237, 237, 0.15);
+  transition: all 0.25s ease;
+}
+
+.navbar {
+  box-shadow: var(--shadow);
+  padding: 15px 0;
+  color: #d8d8d8;
+}
+
+.navbar-brand img {
+  margin: 0;
+  padding-bottom: 15px;
+  height: 3.5rem;
+}
+
+.nav-link {
+  color: #cfcfcf;
+  /* Light links for dark header */
+  font-weight: 500;
+  margin: 0 10px;
+  transition: all 0.3s;
+}
+
+.nav-link.active,
+.nav-link:focus,
+.nav-link:hover {
+  color: #f9c300 !important;
+  /* Gold accent */
+}
+
+.navbar-toggler {
+  border-color: #cfcfcf;
+}
+
+.navbar-toggler .fa-bars {
+  color: #cfcfcf;
+  font-size: 1.5rem;
+}
+
+.btn-login {
+  background-color: #f9c300;
+  color: #1c1c1c;
+  /* Dark text on gold button */
+  border-radius: 100px;
+  padding: 8px 20px;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+
+.btn-login:hover {
+  background-color: #f5b400;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* === UPDATED SEARCH BAR STYLES === */
+.search-form {
+  position: relative;
+  margin-right: 15px;
+  color: #cfcfcf;
+}
+
+.search-form input {
+  border-radius: 30px;
+  padding-left: 20px;
+  border: 1px solid #cfcfcf;
+  background-color: #333;
+  /* Darker input */
+  color: #fff;
+}
+
+.search-form input::placeholder {
+  color: #cfcfcf;
+  opacity: 1;
+  /* Firefox fix */
+}
+
+.search-form input::-ms-input-placeholder {
+  /* IE/Edge */
+  color: #cfcfcf;
+}
+
+.search-form button {
+  position: absolute;
+  right: 6px;
+  /* Added 1px padding from edge */
+  top: 50%;
+  /* Set to 50% */
+  transform: translateY(-50%);
+  /* Add transform for vertical centering */
+  background: #f9c300;
+  border: none;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  color: #1c1c1c;
+  /* Add display flex to center icon inside button */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* === END UPDATED SEARCH BAR STYLES === */
+
+
+.cart-btn {
+  background: none;
+  border: none;
+  position: relative;
+}
+
+.cart-btn:hover {
+  color: #f9c300;
+}
+
+.cart-count {
+  position: absolute;
+  top: -9px;
+  right: -12px;
+  background-color: red;
+  color: rgb(255, 255, 255);
+  border-radius: 50%;
+  width: 17px;
+  height: 18px;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+.cart-btn .fa-shopping-cart,
+.cart-btn .fa-heart {
+  font-size: 1rem;
+  color: #cfcfcf;
+  /* Light icons */
+}
+
+.cart-btn:hover .fa-shopping-cart,
+.cart-btn:hover .fa-heart {
+  color: #f9c300;
+  /* Gold on hover */
+}
+
+
+/* =================================== */
+/* 2. CART SIDEBAR (from shop.css)     */
+/* =================================== */
+.cart-sidebar {
+  position: fixed;
+  right: -420px;
+  top: 0;
+  width: 420px;
+  height: 100vh;
+  background: #fff;
+  color: #1c1c1c;
+  /* Dark text for light background */
+  box-shadow: -16px 0 40px rgba(0, 0, 0, 0.12);
+  transition: right .28s ease;
+  z-index: 9998;
+  display: flex;
+  flex-direction: column;
+}
+
+.cart-sidebar.open {
+  right: 0;
+}
+
+.cart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px;
+  border-bottom: 1px solid #eee;
+}
+
+.cart-items {
+  padding: 16px;
+  overflow: auto;
+  flex: 1;
+}
+
+.cart-footer {
+  padding: 16px;
+  border-top: 1px solid #eee;
+}
+
+.cart-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+  align-items: flex-start;
+}
+
+.cart-thumb {
+  width: 78px;
+  height: 78px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.cart-info {
+  flex: 1;
+}
+
+.cart-title {
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.cart-price {
+  font-size: 0.95rem;
+  color: #f90000;
+  margin-bottom: 6px;
+}
+
+.cart-controls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.cart-controls button {
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: #f2f2f2;
+  border: 0;
+  cursor: pointer;
+}
+
+.qty-input {
+  width: 56px;
+  padding: 6px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  text-align: center;
+}
+
+.checkout-btn {
+  background: #f5b400;
+  color: #fff;
+  padding: 12px;
+  border-radius: 10px;
+  border: 0;
+  width: 100%;
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+
+.clear-cart {
+  background: transparent;
+  border: 1px solid #ccc;
+  padding: 10px;
+  border-radius: 8px;
+  width: 100%;
+}
+
+.close-cart {
+  background: transparent;
+  border: 0;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* NOTIFICATION (from shop.css) */
+.cart-notification {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background-color: #111;
+  color: #fff;
+  font-weight: 500;
+  padding: 12px 20px;
+  border-radius: 50px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(20px);
+  transition: all 0.3s ease-in-out;
+  z-index: 9999;
+}
+
+.cart-notification.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+/* Space for fixed header */
+.space-content {
+  margin-top: 100px;
+  margin-bottom: 5vh;
+}
+
+/* =================================== */
+/* 3. RETURNS PAGE CONTENT STYLES      */
+/* =================================== */
+
+.about-header h1 {
+  font-family: 'NikeFutura', sans-serif;
+  /* Use custom font */
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  /* Use main title size */
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: #f9c300;
+  margin-bottom: 3rem;
+  /* Adjusted margin */
+  text-align: center;
+  margin-top: 2rem;
+  /* Adjusted margin */
+}
+
+/* PDF Viewer */
+:root {
+  /* These are now light-themed for the card */
+  --bg: #ffffff;
+  --card: #ffffff;
+  --muted: #6b6f76;
+  --accent: #0b72ff;
+}
+
+.wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0 24px 0;
+  background: transparent;
+  /* Make wrap transparent */
+  margin-bottom: 5rem;
+}
+
+
+.viewer-card {
+  width: 100%;
+  max-width: 980px;
+  /* Kept max-width */
+  background: var(--card);
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(18, 22, 30, 0.08);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(11, 18, 34, 0.04);
+}
+
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(11, 18, 34, 0.04);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.6), rgb(255, 255, 255));
+  color: #1c1c1c;
+  /* Set text color for toolbar */
+}
+
+.title {
+  flex: 1 1 100%;
+  min-width: 200px;
+  font-weight: 600;
+  color: #0f1724;
+}
+
+.small {
+  font-size: 13px;
+  color: var(--muted)
+}
+
+
+.btn {
+  -webkit-appearance: none;
+  appearance: none;
+  border: 0;
+  padding: 8px 12px;
+  border-radius: 20px;
+  font-weight: 600;
+  cursor: pointer;
+  background: #eaeaea;
+  /* Light gray bg */
+  color: var(--accent);
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.btn:hover {
+  background: #dfdfdf;
+}
+
+.btn.ghost {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid rgba(11, 18, 34, 0.06)
+}
+
+.btn.ghost:hover {
+  background: #f4f4f4;
+}
+
+/* PDF area: maintain aspect and be responsive */
+.pdf-wrap {
+  position: relative;
+  /* Aspect Ratio 4:3 */
+  padding-top: 133.33%;
+  /* Taller for documents */
+}
+
+@media (min-width: 768px) {
+
+  /* On desktop, use a 1.41 (A4) aspect ratio */
+  .pdf-wrap {
+    padding-top: 141.4%;
+    /* A4 aspect ratio */
+  }
+}
+
+.pdf-frame,
+.pdf-wrap object,
+.pdf-wrap iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* fallback message styling */
+.fallback {
+  padding: 20px;
+  text-align: center;
+  color: var(--muted)
+}
+
+.fallback a {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+
+/* =================================== */
+/* 4. FOOTER (from aboutpage.css)      */
+/* =================================== */
+footer {
+  margin-top: auto;
+  background-color: #1c1c1c;
+  padding: 40px 10%;
+  border-radius: 30px 30px 0 0;
+  box-shadow: 0 -4px 12px -2px rgba(207, 207, 207, 0.15);
+  color: #d8d8d8;
+}
+
+
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+.footer-col h4 {
+  position: relative;
+  margin-bottom: 18px;
+  margin-top: 0;
+  font-size: 22px;
+  font-weight: 500;
+  color: #f9c300;
+  text-transform: capitalize;
+}
+
+.footer-col h4::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -10px;
+  height: 2px;
+  width: 40px;
+  background-color: #ffffff;
+}
+
+.footer-col ul {
+  padding-left: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.footer-col li {
+  margin-bottom: 8px;
+}
+
+.footer-col li a {
+  font-size: 16px;
+  text-transform: capitalize;
+  text-decoration: none;
+  color: #ffffff;
+  display: block;
+  transition: all 0.3s ease;
+}
+
+.footer-col li a:hover {
+  color: #f9c300;
+  padding-left: 8px;
+}
+
+.footer-logo img {
+  width: 200px;
+  height: auto;
+  display: block;
+  margin-left: auto;
+}
+
+.copyright {
+  width: 100%;
+  color: #f9c300;
+  margin-top: 20px;
+}
+
+
+/* SCROLL-UP */
+#scrollTopBtn {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  background-color: #f9c300;
+  color: #ffffff;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease-in-out;
+}
+
+#scrollTopBtn:hover {
+  background-color: #e0b000;
+}
+
+#scrollTopBtn svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.opacity-0 {
+  opacity: 0;
+}
+
+.invisible {
+  visibility: hidden;
+}
+
+.opacity-100 {
+  opacity: 1;
+}
+
+.visible {
+  visibility: visible;
+}
+
+/* =================================== */
+/* 5. RESPONSIVE MEDIA QUERIES         */
+/* =================================== */
+
+@media (max-width: 991.98px) {
+  .footer-logo img {
+    margin-left: 0;
+    /* Align logo left on tablet */
+  }
+}
+
+@media (max-width: 768px) {
+  .cart-sidebar {
+    width: 100%;
+    right: -100%;
+  }
+
+  .wrap {
+    padding: 0;
+    /* Remove all padding on mobile */
+  }
+}
+
+@media(max-width: 740px) {
+  .footer-col {
+    width: 50%;
+    margin-bottom: 30px;
+    text-align: left;
+  }
+
+  .footer-col h4::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -10px;
+    height: 2px;
+    width: 40px;
+    background-color: #ffffff;
+  }
+
+  .footer-col ul {
+    text-align: left;
+  }
+}
+
+@media (max-width: 600px) {
+  .viewer-card {
+    border-radius: 0;
+    box-shadow: none;
+    border: none;
+  }
+
+  .toolbar {
+    padding: 10px;
+  }
+
+  .btn {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+
+  @media (min-width: 768px) {
+    .pdf-wrap {
+      padding-top: 133.33%;
+      /* Go back to taller aspect ratio on mobile */
+    }
+  }
+}
+
+@media(max-width: 555px) {
+  .footer-col {
+    width: 100%;
+  }
+}

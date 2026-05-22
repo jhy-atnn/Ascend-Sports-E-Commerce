@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ascend your Comfort</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@700&family=Teko:wght@600&display=swap"
+    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@700&family=Teko:wght@600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="home.css">
+</head>
+
+<body>
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+      <div class="container">
+        <a class="navbar-brand" href="home.html">
+          <img src="images/ascend logo.png" alt="Ascend Logo" height="30" class="d-inline-block align-text-top">
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav me-auto">
+            <li class="nav-item"><a class="nav-link active" href="home.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+            <li class="nav-item"><a class="nav-link" href="aboutpage.html">About</a></li>
+          </ul>
+
+          <div class="d-flex align-items-center">
+            <form class="search-form d-none d-md-flex" onsubmit="return false;">
+              <input id="site-search" type="text" class="form-control" placeholder="Search products...">
+              <button id="clear-search" type="button"><i class="fas fa-times"></i></button>
+            </form>
+
+            <a href="index.html" class="btn btn-login me-3">SIGN OUT</a>
+
+            <button id="fav-btn" class="cart-btn me-3" aria-label="Open favourites">
+              <i class="fas fa-heart"></i>
+              <span id="fav-count" class="cart-count">0</span>
+            </button>
+
+            <button id="cart-btn" class="cart-btn" aria-label="Open cart">
+              <i class="fas fa-shopping-cart"></i>
+              <span id="cart-count" class="cart-count">0</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <aside id="cart-sidebar" class="cart-sidebar" aria-hidden="true">
+    <div class="cart-header">
+      <h3>Your Cart</h3>
+      <button id="close-cart" class="btn btn-light btn-lg p-0 ms-2" style="width:48px; height:48px; border-radius:50%;"
+        aria-label="Close cart">
+        <i class="fas fa-times fa-2x"></i>
+      </button>
+    </div>
+    <div id="cart-items" class="cart-items"></div>
+    <div class="cart-footer">
+      <div class="cart-summary">
+        <div>Subtotal</div>
+        <div id="cart-subtotal">₱ 0.00</div>
+      </div>
+      <button onclick="goToCheckout()" id="checkout-btn" class="checkout-btn" href="checkout.html">Checkout</button>
+      <button id="clear-cart" class="clear-cart">Clear Cart</button>
+    </div>
+  </aside>
+
+  <aside id="fav-sidebar" class="cart-sidebar" aria-hidden="true">
+    <div class="cart-header">
+      <h3>Your Favourites</h3>
+      <button id="close-fav" class="btn btn-light btn-lg p-0 ms-2" style="width:48px; height:48px; border-radius:50%;"
+        aria-label="Close favourites">
+        <i class="fas fa-times fa-2x"></i>
+      </button>
+    </div>
+    <div id="fav-items" class="cart-items">
+    </div>
+    <div class="cart-footer">
+      <button id="clear-fav" class="clear-cart">Clear Favourites</button>
+    </div>
+  </aside>
+
+  <div id="cart-notification" class="cart-notification">✅ Added to cart!</div>
+  <div id="fav-notification" class="cart-notification">❤️ Added to favourites!</div>
+
+
+  <section class="zenith-hero-section">
+    <video playsinline="playsinline" autoplay="autoplay" muted="muted" loop="loop" class="zenith-hero-video">
+      <!-- Add your video source here -->
+      <source src="images/nike-ad.mp4" type="video/mp4">
+    </video>
+    <div class="zenith-hero-overlay"></div>
+    <div class="zenith-hero-content container fade-in-on-load">
+      <h1 class="display-1" style="color: #f9c300;">REACH YOUR PEAK</h1>
+      <p class="lead">
+        Welcome to Ascend. Performance footwear engineered for elevation.
+      </p>
+      <a href="#featured-kicks" class="btn btn-zenith-gold btn-lg">Shop Now</a>
+      <a href="#our-story" class="btn btn-zenith-outline-light btn-lg ms-2">Our Story</a>
+    </div>
+  </section>
+
+  <!-- ======== [ SALE BANNER ] ======== -->
+  <section class="zenith-sale-banner bg-ascend-gold text-dark py-4">
+    <div class="container text-center">
+      <h2 class="mb-0">
+        AUTUMN SALE: GET UP TO 40% OFF.
+        <a href="shop.html" class="text-dark text-decoration-underline ms-2">SHOP ALL SALE</a>
+      </h2>
+    </div>
+  </section>
+
+  <!-- ======== [ NEW: AUTOMATIC BRAND CAROUSEL ] ======== -->
+  <section class="zenith-brand-carousel-section fade-in-section">
+    <div class="container-fluid">
+      <div class="zenith-brand-carousel-container">
+        <!-- We duplicate the track for a seamless loop -->
+        <div class="zenith-brand-carousel-track">
+          <!-- Set 1 -->
+          <div class="zenith-brand-item">Nike</div>
+          <div class="zenith-brand-item">adidas</div>
+          <div class="zenith-brand-item">Puma</div>
+          <div class="zenith-brand-item">ASICS</div>
+          <div class="zenith-brand-item">New Balance</div>
+          <div class="zenith-brand-item">Under Armour</div>
+          <div class="zenith-brand-item">Reebok</div>
+          <div class="zenith-brand-item">Converse</div>
+          <div class="zenith-brand-item">Vans</div>
+          <div class="zenith-brand-item">Saucony</div>
+          <div class="zenith-brand-item">Brooks</div>
+          <div class="zenith-brand-item">Hoka</div>
+          <!-- Set 2 (Duplicate) -->
+          <div class="zenith-brand-item">Nike</div>
+          <div class="zenith-brand-item">adidas</div>
+          <div class="zenith-brand-item">Puma</div>
+          <div class="zenith-brand-item">ASICS</div>
+          <div class="zenith-brand-item">New Balance</div>
+          <div class="zenith-brand-item">Under Armour</div>
+          <div class="zenith-brand-item">Reebok</div>
+          <div class="zenith-brand-item">Converse</div>
+          <div class="zenith-brand-item">Vans</div>
+          <div class="zenith-brand-item">Saucony</div>
+          <div class="zenith-brand-item">Brooks</div>
+          <div class="zenith-brand-item">Hoka</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== [ FEATURED PRODUCTS CAROUSEL ] ======== -->
+  <section id="featured-kicks" class="py-5 my-5" style="background-color: #ffffff;">
+    <div class="container fade-in-section">
+      <div class="row">
+        <div class="col-12 text-center mb-4">
+          <h2 class="display-5" style="font-weight: 700;">FEATURED KICKS</h2>
+          <p class="lead text-secondary">The latest styles, built for your journey.</p>
+        </div>
+      </div>
+
+      <div id="productCarousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+
+          <!-- Carousel Slide 1 -->
+          <div class="carousel-item active">
+            <div class="row">
+              <!-- Product 1 -->
+              <div class="col-md-4 mb-3">
+                <div class="card zenith-product-card h-100">
+                  <a href="products.html?id=shoe1">
+                    <img src="images/shoe1.webp" class="card-img-top" alt="GEL KAYANO 14"></a>
+                  <div class="card-body text-center">
+                    <h5 class="card-title" style="font-weight: 600;">GEL KAYANO 14</h5>
+                    <p class="card-text text-secondary">Men's Running Shoe</p>
+                    <p class="card-text fs-5" style="font-weight: 700;">₱ 9,990.00</p>
+                    <a href="products.html?id=shoe1" class="btn btn-zenith-dark">Shop Now</a>
+                  </div>
+                </div>
+              </div>
+              <!-- Product 2 -->
+              <div class="col-md-4 mb-3">
+                <div class="card zenith-product-card h-100">
+                  <a href="products.html?id=shoe2">
+                    <img src="images\shoe2.webp" class="card-img-top" alt="GLACIER GEL-NYC"></a>
+                  <div class="card-body text-center">
+                    <h5 class="card-title" style="font-weight: 600;">GLACIER GEL-NYC</h5>
+                    <p class="card-text text-secondary">Unisex Training Shoe</p>
+                    <p class="card-text fs-5" style="font-weight: 700;">₱ 7,990.00</p>
+                    <a href="products.html?id=shoe2" class="btn btn-zenith-dark">Shop Now</a>
+                  </div>
+                </div>
+              </div>
+              <!-- Product 3 -->
+              <div class="col-md-4 mb-3">
+                <div class="card zenith-product-card h-100">
+                  <a href="products.html?id=shoe3">
+                    <img src="images\shoe3.webp" class="card-img-top" alt="GEL-CUMULUS"></a>
+                  <div class="card-body text-center">
+                    <h5 class="card-title" style="font-weight: 600;">GEL-CUMULUS</h5>
+                    <p class="card-text text-secondary">Unisex Lifestyle Shoe</p>
+                    <p class="card-text fs-5" style="font-weight: 700;">₱ 4,990.00</p>
+                    <a href="products.html?id=shoe3" class="btn btn-zenith-dark">Shop Now</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Carousel Slide 2 -->
+          <div class="carousel-item">
+            <div class="row">
+              <!-- Product 4 -->
+              <div class="col-md-4 mb-3">
+                <div class="card zenith-product-card h-100">
+                  <a href="products.html?id=shoe7">
+                    <img src="images\shoe 7.webp" class="card-img-top" alt="JOLT 5 EXTRA WIDE"></a>
+                  <div class="card-body text-center">
+                    <h5 class="card-title" style="font-weight: 600;">JOLT 5 EXTRA WIDE</h5>
+                    <p class="card-text text-secondary">Men's Basketball Shoe</p>
+                    <p class="card-text fs-5" style="font-weight: 700;">₱ 3,990.00</p>
+                    <a href="products.html?id=shoe7" class="btn btn-zenith-dark">Shop Now</a>
+                  </div>
+                </div>
+              </div>
+              <!-- Product 5 -->
+              <div class="col-md-4 mb-3">
+                <div class="card zenith-product-card h-100">
+                  <a href="products.html?id=shoe20">
+                    <img src="images\shoe20.webp" class="card-img-top" alt="SKY ELITE FF 3"></a>
+                  <div class="card-body text-center">
+                    <h5 class="card-title" style="font-weight: 600;">SKY ELITE FF 3</h5>
+                    <p class="card-text text-secondary">Women's All-Day Shoe</p>
+                    <p class="card-text fs-5" style="font-weight: 700;">₱ 10,990.00</p>
+                    <a href="products.html?id=shoe20" class="btn btn-zenith-dark">Shop Now</a>
+                  </div>
+                </div>
+              </div>
+              <!-- Product 6 -->
+              <div class="col-md-4 mb-3">
+                <div class="card zenith-product-card h-100">
+                  <a href="products.html?id=shoe19">
+                    <img src="images\shoe19.webp" class="card-img-top" alt="NETBURNER BALLISTIC4"></a>
+                  <div class="card-body text-center">
+                    <h5 class="card-title" style="font-weight: 600;">NETBURNER BALLISTIC 4</h5>
+                    <p class="card-text text-secondary">Unisex Trail Runner</p>
+                    <p class="card-text fs-5" style="font-weight: 700;">₱ 11,990.00</p>
+                    <a href="products.html?id=shoe19" class="btn btn-zenith-dark">Shop Now</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Carousel Controls -->
+        <button class="carousel-control-prev" type="button" data-bs-target="#productCarousel" data-bs-slide="prev">
+          <span class="zenith-carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#productCarousel" data-bs-slide="next">
+          <span class="zenith-carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Next</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== [ PROMO GRID "ADS" SECTION ] ======== -->
+  <section id="explore" class="py-5" style="background-color: #ffffff;">
+    <div class="container fade-in-section">
+      <div class="row text-center mb-4">
+        <div class="col-12">
+          <h2 class="display-5" style="font-weight: 700;">THE WORLD OF ASCEND</h2>
+        </div>
+      </div>
+      <div class="row">
+        <!-- Promo Ad 1 -->
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="zenith-promo-card">
+            <img src="images\asicstech.avif" alt="ASCEND Technology" class="zenith-promo-img">
+            <div class="zenith-promo-card-overlay">
+              <h3>TECHNOLOGY</h3>
+              <p>Explore the innovation built into every pair.</p>
+            </div>
+          </div>
+        </div>
+        <!-- Promo Ad 2 -->
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="zenith-promo-card">
+            <img src="images\asicscom.jpg" alt="ASCEND Community" class="zenith-promo-img">
+            <div class="zenith-promo-card-overlay">
+              <h3>COMMUNITY</h3>
+              <p>Join millions of athletes pushing their limits.</p>
+            </div>
+          </div>
+        </div>
+        <!-- Promo Ad 3 -->
+        <div class="col-lg-4 col-md-12 mb-4">
+          <div class="zenith-promo-card">
+            <img src="images\asicsfuture.avif" alt="ASCEND Sustainability" class="zenith-promo-img">
+            <div class="zenith-promo-card-overlay">
+              <h3>SUSTAINABILITY</h3>
+              <p>Our journey to protect the future of sport.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="our-story" class="py-5">
+    <div class="container fade-in-section zenith-video-promo-section p-5">
+      <div class="row align-items-center">
+        <!-- Site Description -->
+        <div class="col-lg-6 mb-4 mb-lg-0">
+          <h2 class="display-4" style="color: #f9c300;">ENGINEERED FOR ELEVATION.</h2>
+          <p class="lead" style="color: #cfcfcf;">
+            We believe that potential is limitless. ASCEND was founded on a simple principle: to create gear that helps
+            you push past your boundaries.
+          </p>
+          <p style="color: #cfcfcf;">
+            From the track to the street, our footwear is designed with cutting-edge technology to provide unparalleled
+            comfort, support, and style. We're not just a brand; we're a partner in your journey to the top.
+          </p>
+          <a href="aboutpage.html" class="btn btn-zenith-gold mt-3">Learn Our Mission</a>
+        </div>
+
+        <!-- Responsive Video -->
+        <div class="col-lg-6">
+          <div class="ratio ratio-16x9" style="border-radius: 10px; overflow: hidden;">
+            <video playsinline="playsinline" autoplay="autoplay" muted="muted" loop="loop">
+              <source src="images\nike-women.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTRO SECTION -->
+  <section class="intro fade-in-section">
+    <div class="yellow-box"></div>
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-6">
+          <div class="intro-text">
+            <h1 class="display-2 fw-bold"><span>The Best Sports Site</span></h1>
+            <h2 class="display-5 fw-bold">COMFORT MEETS <span>STYLE</span></h2>
+            <p>Built for Endurance, Crafted for You.</p>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="intro-image">
+            <a href="shop.html">
+              <img src="images\home shoes.png" alt="Sports Shoe"></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="floating-audio">
+    <audio controls>
+      <source src="images\about you piano.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+
+  <script>
+    document.addEventListener("click", function () {
+      const audio = document.querySelector(".floating-audio audio");
+      audio.play();
+    }, { once: true });
+  </script>
+
+
+  <section class="about-us-section py-5" id="about">
+    <div class="container my-5">
+      <div class="row g-5 align-items-center">
+
+        <!-- ADDED 'animate-image-block' class to override the default animation -->
+        <div class="col-lg-6 animate-on-scroll animate-image-block">
+          <div class="image-column-container">
+            <div class="yellow-bg"></div>
+            <img src="images\black-shoes.png" alt="Ascend sports shoes" class="hero-shoe-img">
+            <span class="social-handle">@ascendsportsofficial</span>
+          </div>
+        </div>
+
+        <div class="col-lg-6 animate-on-scroll animate-delay animate-text-block">
+          <p class="text-uppercase small fw-bold text-secondary mb-2">
+            Engineered for Your New Personal Best
+          </p>
+          <h2 class="fw-bold display-4">ABOUT US.</h2>
+          <div class="title-underline"></div>
+          <p class="text-secondary" style="line-height: 1.7;">
+            Ascend has been crafting performance-driven sportswear and gear for over a decade. Innovation
+            fuels our design philosophy, transforming how athletes move, train, and compete. At our
+            development hub in Calamba, we collaborate closely with athletes to engineer cutting-edge
+            solutions that elevate performance.
+          </p>
+          <a href="aboutpage.html" class="btn btn-custom-yellow btn-lg mt-3">See More</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 mb-4 mb-lg-0">
+          <div class="card promo-card text-white h-100">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">New Trend Edition</h5>
+
+              <div class="promo-image-wrapper my-4">
+                <img src="images\new trend shoes.png" class="img-fluid" alt="New Trend Shoes">
+              </div>
+
+              <a href="shop.html" class="btn btn-outline-light align-self-start">
+                Explore All &rarr;
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-8">
+          <h2 class="fw-bold mb-4">Ascend <span class="ascend-sale">12.12</span> Special</h2>
+
+          <div class="row">
+            <div class="col-md-6 mb-4">
+              <div class="card product-card h-100 position-relative">
+                <span class="badge">New</span>
+                <a href="products.html?id=shoe2">
+                  <img src="images\shoe11.webp" class="card-img-top" alt="Running Sneaker"></a>
+                <div class="card-body text-center">
+                  <h6 class="card-subtitle">Men / Women</h6>
+                  <h5 class="card-title">Running Sneaker Shoes</h5>
+                  <p class="price">₱ 10,990.00</p>
+
+                  <div class="progress stock-progress" role="progressbar">
+                    <div class="progress-bar" style="width: 75%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6 mb-4">
+              <div class="card product-card h-100">
+                <img src="images\shoe14.webp" class="card-img-top" alt="Leather Slipper">
+                <div class="card-body text-center">
+                  <h6 class="card-subtitle">Men / Sports</h6>
+                  <h5 class="card-title">Leather Mens Slipper</h5>
+                  <p class="price">₱ 12,990.00</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <div class="comfort-img">
+    <a href="shop.html">
+      <img src="images\comfortmeetsstyle.png" alt="Comfort Image"></a>
+  </div>
+
+  <section class="new-arrivals">
+    <div class="container">
+      <h6 class="new-arrivals-header fw-bold display-4 text-center">RECOMMENDED FOR YOU</h6>
+    </div>
+  </section>
+
+  <section class="product-section">
+    <div class="container">
+      <div class="row g-4">
+
+        <div class="col-lg-3 col-md-4 col-sm-6">
+          <div class="product-card h-100">
+            <span class="badge">New</span>
+            <img src="images\shoe4.webp" alt="Gel-Kayano 14 Sneaker">
+            <p class="color">1 Colour</p>
+            <h3>GEL-TACTIC 12</h3>
+            <p class="category">Men's Running Shoes</p>
+            <p class="price">₱ 8,990.00</p>
+            <p class="stars">★★★★★</p>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-4 col-sm-6">
+          <div class="product-card h-100">
+            <span class="badge">New</span>
+            <img src="images\shoe5.webp" alt="NOVABLAST 5 TOKYO Women">
+            <p class="color">1 Colour</p>
+            <h3>GEL-ROCKET 11</h3>
+            <p class="category">Women's Running Shoes</p>
+            <p class="price">₱ 8,990.00</p>
+            <p class="stars">★★★★★</p>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-4 col-sm-6">
+          <div class="product-card h-100">
+            <span class="badge">New</span>
+            <img src="images\shoe6.jpg" alt="GEL-KAYANO 32 TOKYO">
+            <p class="color">1 Colour</p>
+            <h3>JOG 100S WIDE</h3>
+            <p class="category">Men's Running Shoes</p>
+            <p class="price">₱ 10,990.00</p>
+            <p class="stars">★★★★★</p>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-4 col-sm-6">
+          <div class="product-card h-100">
+            <span class="badge">New</span>
+            <img src="images\shoe 7.webp" alt="GEL-KAYANO 32 TOKYO Women">
+            <p class="color">1 Colour</p>
+            <h3>GEL TASK 3</h3>
+            <p class="category">Women's Running Shoes</p>
+            <p class="price">₱ 10,990.00</p>
+            <p class="stars">★★★★☆</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <section class="survey-wrapper">
+    <div class="video-container">
+      <video autoplay muted loop playsinline>
+        <source src="images\mizuno-ad.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="container py-5">
+      <div class="row justify-content-center">
+        <div class="col-lg-10 col-md-12">
+          <div class="card survey-card p-4">
+            <div class="text-center mb-4">
+              <h2 class="gold-text mb-0">Shoe Preference Survey</h2>
+              <p class="white-text">Your style, your comfort — let's find your perfect pair.</p>
+            </div>
+
+            <form>
+              <div class="row">
+                <div class="col-md-6">
+                  <fieldset class="mb-4">
+                    <legend class="h5 gold-text">Favorite Color</legend>
+                    <p class="white-text">Pick or enter your favorite color. The shoe will reflect it!</p>
+                    <div class="color-section mb-3">
+                      <label for="favorite-color">Color:</label>
+                      <input type="text" class="form-control" id="favorite-color" placeholder="#FFFFFF" readonly>
+                      <input type="color" class="form-control form-control-color" id="shoe-color" value="#000000">
+                    </div>
+
+
+                    <div class="shoe-preview">
+                      <svg id="shoe-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="220"
+                        height="220" aria-hidden="true" role="img" fill="none" stroke="#000000" stroke-width="24"
+                        stroke-linecap="round" stroke-linejoin="round">
+
+                        <g id="shoe-body">
+                          <path
+                            d="M165.7 206.5C165.7 206.5 227.1 113.8 335.5 73.1C443.9 32.4 584 32.4 584 32.4C692.4 32.4 759.3 94.6 857.7 371.4C857.7 371.4 836.2 447.8 773.1 445.8C710 443.9 608.6 476.1 608.6 476.1" />
+                          <path
+                            d="M165.7 206.5C141.2 165.8 95 140.3 64.8 119.3C34.6 98.3 27.6 70.3 27.6 70.3C27.6 70.3 47.5 127.8 126.5 180.9" />
+                          <path d="M380 180L448 180" />
+                          <path d="M366 148L434 148" />
+                          <path d="M352 116L420 116" />
+                          <path d="M338 84L406 84" />
+                          <path d="M434 240L502 240" />
+                          <path d="M448 280L524 280" />
+                          <path d="M466 320L548 320" />
+                          <path
+                            d="M608.6 476.1C661.3 476.1 727.8 476.1 773.1 445.8C818.5 415.6 857.7 371.4 857.7 371.4" />
+                          <path d="M165.7 476.1C109.8 476.1 33.1 476.1 33.1 406.8C33.1 337.5 165.7 206.5 165.7 206.5" />
+                          <path
+                            d="M27.6 476.1C27.6 476.1 123.7 476.1 520.2 476.1C830.4 476.1 932.4 476.1 932.4 476.1L932.4 532.1L27.6 532.1L27.6 476.1Z M27.6 476.1C123.7 476.1 520.2 476.1 830.4 476.1" />
+                        </g>
+                      </svg>
+                    </div>
+                  </fieldset>
+
+                  <fieldset class="mb-4">
+                    <legend class="h5 gold-text">Choose Features</legend>
+                    <div class="form-check"><input class="form-check-input" type="checkbox" id="grip-feature"><label
+                        class="form-check-label" for="grip-feature">Extra Grip</label></div>
+                    <div class="form-check"><input class="form-check-input" type="checkbox"
+                        id="waterproof-feature"><label class="form-check-label"
+                        for="waterproof-feature">Waterproof</label></div>
+                    <div class="form-check"><input class="form-check-input" type="checkbox"
+                        id="reflective-feature"><label class="form-check-label" for="reflective-feature">Reflective
+                        Laces</label></div>
+                    <div class="form-check"><input class="form-check-input" type="checkbox"
+                        id="reflective-feature"><label class="form-check-label" for="reflective-feature">Extra
+                        Shoe Laces</label></div>
+                    <div class="form-check"><input class="form-check-input" type="checkbox"
+                        id="reflective-feature"><label class="form-check-label" for="reflective-feature">Puzzle Shoe
+                        Box</label></div>
+
+                  </fieldset>
+                </div>
+
+                <div class="col-md-6">
+                  <fieldset class="mb-4">
+                    <legend class="h5 gold-text">What kind of user are you?</legend>
+                    <div class="form-check"><input class="form-check-input" type="radio" name="Definition"
+                        id="athlete"><label class="form-check-label" for="athlete">Athlete</label></div>
+                    <div class="form-check"><input class="form-check-input" type="radio" name="Definition"
+                        id="casual"><label class="form-check-label" for="casual">Casual</label></div>
+                    <div class="form-check"><input class="form-check-input" type="radio" name="Definition" id="explorer"
+                        checked><label class="form-check-label" for="explorer">Explorer</label></div>
+                  </fieldset>
+
+                  <fieldset class="mb-4">
+                    <legend class="h5 gold-text">Choose Category</legend>
+                    <select class="form-select" size="4">
+                      <optgroup label="Shoe Type">
+                        <option>Running</option>
+                        <option>Training</option>
+                        <option>Trail</option>
+                        <option>Racing</option>
+                        <option>Biking</option>
+                        <option>Stability</option>
+                        <option>Motion Control</option>
+                        <option>Fashion</option>
+
+                      </optgroup>
+                    </select>
+                  </fieldset>
+
+                  <fieldset class="mb4">
+                    <legend class="h5 gold-text">Rate your Current Shoe</legend>
+                    <input type="range" id="grip-level" name="range" min="1" max="10" value="5" style="width: 100%;">
+
+                    <div class="white-text text-center mt-2"><span id="grip-value">5</span> / 10</div>
+
+                    <br>
+                  </fieldset>
+
+                  <fieldset class="mb-4">
+                    <legend class="h5 gold-text">Design Inspiration from Brands</legend>
+                    <input type="url" name="url" class="form-control" placeholder="https://www.brand.com/shoe-example"
+                      required>
+                  </fieldset>
+                  <fieldset class="mb-4">
+                    <legend class="h5 gold-text">Search Models</legend>
+                    <input class="form-control" list="models" placeholder="Type or select a model">
+                    <datalist id="models">
+                      <option value="Ascend Gel-Flash">
+                      <option value="Ascend Trail-X">
+                      <option value="Ascend Urban Flow">
+                    </datalist>
+                  </fieldset>
+
+                  <div class="text-center">
+                    <button type="submit" class="btn btn-dark btn-lg mt-3">Submit Survey</button>
+                    <button type="reset" class="btn btn-outline-light btn-lg mt-3 ms-2">Reset</button>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="shoe-collection">
+    <div class="comfort-img">
+      <img src="images\home-collection.png" usemap="#shoeMap" alt="ASICS Shoe Collection">
+
+      <map name="shoeMap">
+        <area shape="rect" coords="0,0,660,768"
+          href="https://www.asics.com/ph/en-ph/magic-speed-4/p/1011B875-402.html?size=7&width=STANDARDD"
+          alt="ACTIBREEZE" target="_blank">
+
+        <area shape="rect" coords="660,0,1320,768"
+          href="https://www.asics.com/ph/en-ph/gel-nunobiki/p/1203A753-100.html?size=7&width=STANDARDD"
+          alt="Outdoor Sportsstyle Collection" target="_blank">
+
+        <area shape="rect" coords="1320,0,1988,768"
+          href="https://www.asics.com/us/en-us/metafuji-trail/p/ANA_1013A141-300.html" alt="GEL-DS Trainer 14"
+          target="_blank">
+    </div></map>
+  </section>
+
+
+
+
+  <footer>
+    <div class="row">
+      <div class="col-lg-3 col-md-6 mb-4 footer-col">
+        <h4>Service</h4>
+        <ul>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="shipping.html">Shipping</a></li>
+          <li><a href="returns.html">Returns Policy</a></li>
+          <li><a href="faq.html">FAQ Policy</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3 col-md-6 mb-4 footer-col">
+        <h4>Sizing Guides</h4>
+        <ul>
+          <li><a href="shoesize.html">Size & Fit Guide</a></li>
+          <li><a href="shoesize.html">How to Measure Your Shoe Size</a></li>
+          <li><a href="pronation.html">Pronation Guide</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3 col-md-6 mb-4 footer-col">
+        <h4>About</h4>
+        <ul>
+          <li><a href="aboutpage.html">About ASCEND</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+        </ul>
+      </div>
+
+      <div class="col-lg-3 col-md-6 mb-4 footer-col footer-logo">
+        <a href="#"><img src="images/ascend logo.png" alt="Ascend Logo"></a>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-12">
+        <div class="copyright">
+          <a href="https://www.asics.com/ph/en-ph/" target="_blank" style="color: inherit; text-decoration: none;">
+            &copy; All rights reserved to the Official website of ASICS
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <section>
+
+    <a href="#" id="scrollTopBtn" class="opacity-0 invisible" aria-label="Scroll to top">
+
+      <!-- SVG Chevron Icon -->
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5" />
+      </svg>
+    </a>
+  </section>
+
+  <!-- ======== [ SCROLL PROGRESS BAR ] ======== -->
+  <div id="scroll-progress-container">
+    <div id="scroll-progress-bar"></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    xintegrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"></script>
+  <script src="animation.js"></script>
+  <script src="cart.js"></script>
+  <script src="favourites.js"></script>
+  <script src="notifications.js"></script>
+  <script src="shop.js"></script>
+  <script src="home.js"></script>
+</body>
+
+</html>

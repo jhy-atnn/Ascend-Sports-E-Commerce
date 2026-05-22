@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ | ASCEND</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <!-- AOS Animation Library -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css">
+
+    <link rel="stylesheet" href="faq.css">
+
+</head>
+
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+            <div class="container">
+                <a class="navbar-brand" href="home.html">
+                    <img src="images/ascend logo.png" alt="Ascend Logo" height="30"
+                        class="d-inline-block align-text-top">
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <!-- Use Font Awesome icon, matching aboutpage.html -->
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+                        <li class="nav-item"><a class="nav-link" href="aboutpage.html">About</a></li>
+                        <li class="nav-item"><a class="nav-link" href="shipping.html">Shipping</a></li>
+                        <!-- Added FAQ link -->
+                        <li class="nav-item"><a class="nav-link active" href="faq.html">FAQ Policy</a></li>
+                    </ul>
+
+                    <div class="d-flex align-items-center">
+                        <form class="search-form d-none d-md-flex" onsubmit="return false;">
+                            <input id="site-search" type="text" class="form-control" placeholder="Search products...">
+                            <button id="clear-search" type="button"><i class="fas fa-times"></i></button>
+                        </form>
+
+                        <a href="index.html" class="btn btn-login me-3">SIGN OUT</a>
+
+                        <button id="fav-btn" class="cart-btn me-3" aria-label="Open favourites">
+                            <i class="fas fa-heart"></i>
+                            <span id="fav-count" class="cart-count">0</span>
+                        </button>
+
+                        <button id="cart-btn" class="cart-btn" aria-label="Open cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span id="cart-count" class="cart-count">0</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <aside id="cart-sidebar" class="cart-sidebar" aria-hidden="true">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button id="close-cart" class="btn btn-light btn-lg p-0 ms-2"
+                style="width:48px; height:48px; border-radius:50%;" aria-label="Close cart">
+                <i class="fas fa-times fa-2x"></i>
+            </button>
+        </div>
+        <div id="cart-items" class="cart-items"></div>
+        <div class="cart-footer">
+            <div class="cart-summary">
+                <div>Subtotal</div>
+                <div id="cart-subtotal">₱ 0.00</div>
+            </div>
+            <button onclick="goToCheckout()" id="checkout-btn" class="checkout-btn">Checkout</button>
+            <button id="clear-cart" class="clear-cart">Clear Cart</button>
+        </div>
+    </aside>
+
+    <aside id="fav-sidebar" class="cart-sidebar" aria-hidden="true">
+        <div class="cart-header">
+            <h3>Your Favourites</h3>
+            <button id="close-fav" class="btn btn-light btn-lg p-0 ms-2"
+                style="width:48px; height:48px; border-radius:50%;" aria-label="Close favourites">
+                <i class="fas fa-times fa-2x"></i>
+            </button>
+        </div>
+        <div id="fav-items" class="cart-items">
+        </div>
+        <div class="cart-footer">
+            <button id="clear-fav" class="clear-cart">Clear Favourites</button>
+        </div>
+    </aside>
+
+    <div id="cart-notification" class="cart-notification">✅ Added to cart!</div>
+    <div id="fav-notification" class="cart-notification" style="top: 80px;">❤️ Added to favourites!</div>
+
+    <!-- Space for fixed header -->
+    <div class="space-content"></div>
+
+    <!-- Main Title -->
+    <section class="container-fluid" data-aos="fade-down">
+        <div class="row">
+            <div class="col-12">
+                <h1 class="main-title text-center">FREQUENTLY ASKED QUESTIONS</h1>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container">
+        <div class="faq-content" data-aos="fade-up" data-aos-delay="100">
+
+            <!-- Category 1: Ordering & Shipping -->
+            <h2 class="faq-category">Ordering & Shipping</h2>
+            <div class="accordion" id="faqAccordionShipping">
+
+                <!-- Q1 -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingShipOne">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#collapseShipOne" aria-expanded="false" aria-controls="collapseShipOne">
+                            When will my order arrive?
+                        </button>
+                    </h2>
+                    <div id="collapseShipOne" class="accordion-collapse collapse" aria-labelledby="headingShipOne"
+                        data-bs-parent="#faqAccordionShipping">
+                        <div class="accordion-body">
+                            Delivery times depend on your location. Generally, orders for NCR arrive in 2-4 working
+                            days, Luzon in 3-5 working days, and Visayas/Mindanao in 5-9 working days. Please check our
+                            <a href="shipping.html">Shipping Policy</a> for full details.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q2 -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingShipTwo">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#collapseShipTwo" aria-expanded="false" aria-controls="collapseShipTwo">
+                            How can I track my order?
+                        </button>
+                    </h2>
+                    <div id="collapseShipTwo" class="accordion-collapse collapse" aria-labelledby="headingShipTwo"
+                        data-bs-parent="#faqAccordionShipping">
+                        <div class="accordion-body">
+                            Once your order has shipped, you will receive a shipment confirmation email containing your
+                            tracking number. You can use this number to track your order on the courier's website (Ninja
+                            Van).
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q3 -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingShipThree">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#collapseShipThree" aria-expanded="false" aria-controls="collapseShipThree">
+                            Can I cancel or modify my order?
+                        </button>
+                    </h2>
+                    <div id="collapseShipThree" class="accordion-collapse collapse" aria-labelledby="headingShipThree"
+                        data-bs-parent="#faqAccordionShipping">
+                        <div class="accordion-body">
+                            Our goal is to get your order shipped as soon as possible. As a result, orders cannot be
+                            cancelled or modified once they are placed. Please double-check your order before confirming
+                            your purchase.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Category 2: Returns & Refunds -->
+            <h2 class="faq-category">Returns & Refunds</h2>
+            <div class="accordion" id="faqAccordionReturns">
+
+                <!-- Q1 -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingReturnOne">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#collapseReturnOne" aria-expanded="false" aria-controls="collapseReturnOne">
+                            What is your return policy?
+                        </button>
+                    </h2>
+                    <div id="collapseReturnOne" class="accordion-collapse collapse" aria-labelledby="headingReturnOne"
+                        data-bs-parent="#faqAccordionReturns">
+                        <div class="accordion-body">
+                            We accept returns for a refund within 30 days of the delivery date, provided the items are
+                            in their original, unused condition with all tags and packaging intact. For full details and
+                            exceptions, please read our <a href="returns.html">Returns Policy</a>.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q2 -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingReturnTwo">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#collapseReturnTwo" aria-expanded="false" aria-controls="collapseReturnTwo">
+                            How do I return an item?
+                        </button>
+                    </h2>
+                    <div id="collapseReturnTwo" class="accordion-collapse collapse" aria-labelledby="headingReturnTwo"
+                        data-bs-parent="#faqAccordionReturns">
+                        <div class="accordion-body">
+                            To start a return, please email our Customer Service team with your order number and reason
+                            for return. Once approved, we will provide you with a Return Authorization (RA) number and
+                            shipping instructions.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q3 -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingReturnThree">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#collapseReturnThree" aria-expanded="false"
+                            aria-controls="collapseReturnThree">
+                            I received a defective or incorrect item. What do I do?
+                        </button>
+                    </h2>
+                    <div id="collapseReturnThree" class="accordion-collapse collapse"
+                        aria-labelledby="headingReturnThree" data-bs-parent="#faqAccordionReturns">
+                        <div class="accordion-body">
+                            If you received a damaged, defective, or incorrect item, please contact our Customer Service
+                            team immediately. We will work with you to resolve the issue as quickly as possible.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Category 3: Products & Sizing -->
+            <h2 class="faq-category">Products & Sizing</h2>
+            <div class="accordion" id="faqAccordionProducts">
+
+                <!-- Q1 -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingProductOne">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#collapseProductOne" aria-expanded="false"
+                            aria-controls="collapseProductOne">
+                            How do I find my shoe size?
+                        </button>
+                    </h2>
+                    <div id="collapseProductOne" class="accordion-collapse collapse" aria-labelledby="headingProductOne"
+                        data-bs-parent="#faqAccordionProducts">
+                        <div class="accordion-body">
+                            Finding the right fit is essential. We've prepared a detailed guide to help you measure your
+                            feet and find the perfect size. Please visit our <a href="shoesize.html">Sizing Guides</a>
+                            page for instructions and conversion charts.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q2 -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingProductTwo">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#collapseProductTwo" aria-expanded="false"
+                            aria-controls="collapseProductTwo">
+                            Are your products authentic?
+                        </button>
+                    </h2>
+                    <div id="collapseProductTwo" class="accordion-collapse collapse" aria-labelledby="headingProductTwo"
+                        data-bs-parent="#faqAccordionProducts">
+                        <div class="accordion-body">
+                            Yes. ASCEND is an authorized retailer and we guarantee that all products sold on our website
+                            are 100% authentic and sourced directly from the brands.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+
+    <footer>
+        <div class="row">
+            <div class="col-lg-3 col-md-6 mb-4 footer-col">
+                <h4>Service</h4>
+                <ul>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="shipping.html">Shipping</a></li>
+                    <li><a href="returns.html">Returns Policy</a></li>
+                    <li><a href="faq.html">FAQ Policy</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4 footer-col">
+                <h4>Sizing Guides</h4>
+                <ul>
+                    <li><a href="shoesize.html">Size & Fit Guide</a></li>
+                    <li><a href="shoesize.html">How to Measure Your Shoe Size</a></li>
+                    <li><a href="pronation.html">Pronation Guide</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4 footer-col">
+                <h4>About</h4>
+                <ul>
+                    <li><a href="aboutpage.html">About ASCEND</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4 footer-col footer-logo">
+                <a href="#"><img src="images/ascend logo.png" alt="Ascend Logo"></a>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12">
+                <div class="copyright">
+                    <a href="https://www.asics.com/ph/en-ph/" target="_blank"
+                        style="color: inherit; text-decoration: none;">
+                        &copy; All rights reserved to the Official website of ASICS
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll-Up Button -->
+    <a href="#" id="scrollTopBtn" class="opacity-0 invisible" aria-label="Scroll to top">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5" />
+        </svg>
+    </a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- AOS Init -->
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        AOS.init();
+    </script>
+
+    <!-- Site Scripts -->
+    <script src="products-data.js"></script>
+    <script src="cart.js"></script>
+    <script src="favourites.js"></script>
+    <script src="notifications.js"></script>
+    <script src="animation.js" defer></script>
+    <script src="shop.js"></script>
+
+</body>
+
+</html>

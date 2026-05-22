@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>11.11 SPORTS SALE!</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="shop.css">
+</head>
+
+<body>
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+      <div class="container">
+        <a class="navbar-brand" href="home.html">
+          <img src="images/ascend logo.png" alt="Ascend Logo" height="30" class="d-inline-block align-text-top">
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav me-auto">
+            <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link active" href="shop.html">Shop</a></li>
+            <li class="nav-item"><a class="nav-link" href="aboutpage.html">About</a></li>
+          </ul>
+
+          <div class="d-flex align-items-center">
+            <form class="search-form d-none d-md-flex" onsubmit="return false;">
+              <input id="site-search" type="text" class="form-control" placeholder="Search products...">
+              <button id="clear-search" type="button"><i class="fas fa-times"></i></button>
+            </form>
+
+            <a href="index.html" class="btn btn-login me-3">SIGN OUT</a>
+
+            <button id="fav-btn" class="cart-btn me-3" aria-label="Open favourites">
+              <i class="fas fa-heart"></i>
+              <span id="fav-count" class="cart-count">0</span>
+            </button>
+
+            <button id="cart-btn" class="cart-btn" aria-label="Open cart">
+              <i class="fas fa-shopping-cart"></i>
+              <span id="cart-count" class="cart-count">0</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <aside id="cart-sidebar" class="cart-sidebar" aria-hidden="true">
+    <div class="cart-header">
+      <h3>Your Cart</h3>
+      <button id="close-cart" class="btn btn-light btn-lg p-0 ms-2" style="width:48px; height:48px; border-radius:50%;"
+        aria-label="Close cart">
+        <i class="fas fa-times fa-2x"></i>
+      </button>
+    </div>
+    <div id="cart-items" class="cart-items"></div>
+    <div class="cart-footer">
+      <div class="cart-summary">
+        <div>Subtotal</div>
+        <div id="cart-subtotal">₱ 0.00</div>
+      </div>
+      <button onclick="goToCheckout()" id="checkout-btn" class="checkout-btn" href="checkout.html">Checkout</button>
+      <button id="clear-cart" class="clear-cart">Clear Cart</button>
+    </div>
+  </aside>
+
+  <aside id="fav-sidebar" class="cart-sidebar" aria-hidden="true">
+    <div class="cart-header">
+      <h3>Your Favourites</h3>
+      <button id="close-fav" class="btn btn-light btn-lg p-0 ms-2" style="width:48px; height:48px; border-radius:50%;"
+        aria-label="Close favourites">
+        <i class="fas fa-times fa-2x"></i>
+      </button>
+    </div>
+    <div id="fav-items" class="cart-items">
+    </div>
+    <div class="cart-footer">
+      <button id="clear-fav" class="clear-cart">Clear Favourites</button>
+    </div>
+  </aside>
+
+  <div id="cart-notification" class="cart-notification">✅ Added to cart!</div>
+  <div id="fav-notification" class="cart-notification">❤️ Added to favourites!</div>
+
+
+  <aside class="nav-line"></aside>
+
+  <section class="vid-ad">
+    <video muted autoplay loop playsinline>
+      <source src="images\asics-video-ad.mp4" type="video/mp4">
+    </video>
+    <div class="video-overlay-text">
+      <h1 class="video-h1">Choose your Comfort</h1>
+      <h2 class="video-h2">Ascend Philippines</h2>
+    </div>
+  </section>
+
+  <section class="New Arrivals">
+    <h6 class="new-arrivals-header"><span>11.11</span> SPORTS BAZAAR SALE!</h6>
+  </section>
+  <aside class="gray-line"></aside>
+
+  <section class="product-section">
+    <div class="container">
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 row-cols-xl-5 g-4" id="product-list">
+
+        <div class="col">
+          <div class="product-card h-100" data-id="shoe1"
+            data-desc="The GEL-KAYANO™ 14 offers premium stability and cushioning, inspired by retro running heritage.">
+            <button class="add-to-fav"><i class="fas fa-heart"></i></button>
+            <a href="products.html?id=shoe1">
+              <img class="product-thumb" src="images\shoe1.webp" alt="GEL KAYANO 14" /></a>
+            <p class="color">1 Colour</p>
+            <h3 class="product-title">GEL KAYANO 14</h3>
+            <p class="category">Men's Running Shoes</p>
+            <p class="old-price"><s>₱ 12,990.00</s></p>
+            <p class="new-price">₱ 9,990.00</p>
+            <p class="stars">★★★★★</p>
+            <button class="add-to-cart"><i class="fas fa-shopping-cart"></i></button>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="product-card h-100" data-id="shoe2"
+            data-desc="The GLACIER GEL-NYC combines performance tech with a city-ready design for comfort and style.">
+            <button class="add-to-fav"><i class="fas fa-heart"></i></button>
+            <a href="products.html?id=shoe2">
+              <img class="product-thumb" src="images\shoe2.webp" alt="GLACIER GEL-NYC"></a>
+            <p class="color">1 Colour</p>
+            <h3 class="product-title">GLACIER GEL-NYC</h3>
+            <p class="category">Unisex Running Shoes</p>
+            <p class="old-price"><s>₱ 10,790.00</s></p>
+            <p class="new-price">₱ 7,990.00</p>
+            <p class="stars">★★★★★</p>
+            <button class="add-to-cart"><i class="fas fa-shopping-cart"></i></button>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="product-card h-100" data-id="shoe3"
+            data-desc="A lightweight women's runner built for breathability and soft landings with GEL™ cushioning.">
+            <button class="add-to-fav"><i class="fas fa-heart"></i></button>
+            <a href="products.html?id=shoe3">
+              <img class="product-thumb" src="images\shoe3.webp" alt="GEL-CUMULUS"></a>
+            <p class="color">1 Colour</p>
+            <h3 class="product-title">GEL-CUMULUS</h3>
+            <p class="category">Women's Running Shoes</p>
+            <p class="old-price"><s>₱ 8,990.00</s></p>
+            <p class="new-price">₱ 4,990.00</p>
+            <p class="stars">★★★★☆</p>
+            <button class="add-to-cart"><i class="fas fa-shopping-cart"></i></button>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="product-card h-100" data-id="shoe7"
+            data-desc="A lightweight women's runner built for breathability and soft landings with GEL™ cushioning.">
+            <button class="add-to-fav"><i class="fas fa-heart"></i></button>
+            <a href="products.html?id=shoe7">
+              <img class="product-thumb" src="images\shoe 7.webp" alt="JOLT 5 EXTRA WIDE"></a>
+            <p class="color">1 Colour</p>
+            <h3 class="product-title">JOLT 5 EXTRA WIDE</h3>
+            <p class="category">Men's Running Shoes</p>
+            <p class="old-price"><s>₱ 7,990.00</s></p>
+            <p class="new-price">₱ 3,990.00</p>
+            <p class="stars">★★★★☆</p>
+            <button class="add-to-cart"><i class="fas fa-shopping-cart"></i></button>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="product-card h-100" data-id="shoe5"
+            data-desc="A lightweight women's runner built for breathability and soft landings with GEL™ cushioning.">
+            <button class="add-to-fav"><i class="fas fa-heart"></i></button>
+            <a href="products.html?id=shoe5">
+              <img class="product-thumb" src="images\shoe5.webp" alt="GEL-PULSE 16" /></a>
+            <p class="color">1 Colour</p>
+            <h3 class="product-title">GEL-PULSE 16</h3>
+            <p class="category">Women's Running Shoes</p>
+            <p class="old-price"><s>₱ 9,990.00</s></p>
+            <p class="new-price">₱ 7,590.00</p>
+            <p class="stars">★★★★☆</p>
+            <button class="add-to-cart"><i class="fas fa-shopping-cart"></i></button>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="product-card h-100" data-id="shoe8"
+            data-desc="A lightweight women's runner built for breathability and soft landings with GEL™ cushioning.">
+            <button class="add-to-fav"><i class="fas fa-heart"></i></button>
+            <a href="products.html?id=shoe8">
+              <img class="product-thumb" src="images\shoe8.webp" alt="NOVABLAST LITE" /></a>
+            <p class="color">3 Colour</p>
+            <h3 class="product-title">NOVABLAST LITE</h3>
+            <p class="category">Men's Running Shoes</p>
+            <p class="old-price"><s>₱ 8,990.00</s></p>
+            <p class="new-price">₱ 5,990.00</p>
+            <p class="stars">★★★★☆</p>
+            <button class="add-to-cart"><i class="fas fa-shopping-cart"></i></button>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="product-card h-100" data-id="shoe9"
+            data-desc="A lightweight women's runner built for breathability and soft landings with GEL™ cushioning.">
+            <button class="add-to-fav"><i class="fas fa-heart"></i></button>
+            <a href="products.html?id=shoe9">
+              <img class="product-thumb" src="images\shoe9.jpg" alt="GEL-NUMBUS 27" /></a>
+            <p class="color">1 Colour</p>
+            <h3 class="product-title">GEL-NUMBUS 27</h3>
+            <p class="category">Women's Running Shoes</p>
+            <p class="old-price"><s>₱ 10,990.00</s></p>
+            <p class="new-price">₱ 8,990.00</p>
+            <p class="stars">★★★★★</p>
+            <button class="add-to-cart"><i class="fas fa-shopping-cart"></i></button>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="product-card h-100" data-id="shoe10"
+            data-desc="A lightweight women's runner built for breathability and soft landings with GEL™ cushioning.">
+            <button class="add-to-fav"><i class="fas fa-heart"></i></button>
+            <a href="products.html?id=shoe10">
+              <img class="product-thumb" src="images\shoe10.webp" alt="GEL-KAYANO 12.1" /></a>
+            <p class="color">1 Colour</p>
+            <h3 class="product-title">GEL-KAYANO 12.1</h3>
+            <p class="category">Women's Running Shoes</p>
+            <p class="old-price"><s>₱ 10,990.00</s></p>
+            <p class="new-price">₱ 8,990.00</p>
+            <p class="stars">★★★★★</p>
+            <button class="add-to-cart"><i class="fas fa-shopping-cart"></i></button>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="product-card h-100" data-id="shoe11"
+            data-desc="A lightweight women's runner built for breathability and soft landings with GEL™ cushioning.">
+            <button class="add-to-fav"><i class="fas fa-heart"></i></button>
+            <a href="products.html?id=shoe11">
+              <img class="product-thumb" src="images\shoe11.webp" alt="FUJISPEED 3" /></a>
+            <p class="color">1 Colour</p>
+            <h3 class="product-title">FUJISPEED 3</h3>
+            <p class="category">Men's Running Shoes</p>
+            <p class="old-price"><s>₱ 6,390.00</s></p>
+            <p class="new-price">₱ 4,390.00</p>
+            <p class="stars">★★★★☆</p>
+            <button class="add-to-cart"><i class="fas fa-shopping-cart"></i></button>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="product-card h-100" data-id="shoe12"
+            data-desc="A lightweight women's runner built for breathability and soft landings with GEL™ cushioning.">
+            <button class="add-to-fav"><i class="fas fa-heart"></i></button>
+            <a href="products.html?id=shoe12">
+              <img class="product-thumb" src="images\shoe12.jpg" alt="JOG 100S" /></a>
+            <p class="color">1 Colour</p>
+            <h3 class="product-title">JOG 100S</h3>
+            <p class="category">Unisex Running Shoes</p>
+            <p class="old-price"><s>₱ 4,790.00</s></p>
+            <p class="new-price">₱ 3,790.00</p>
+            <p class="stars">★★★★☆</p>
+            <button class="add-to-cart"><i class="fas fa-shopping-cart"></i></button>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="product-card h-100" data-id="shoe13"
+            data-desc="A lightweight women's runner built for breathability and soft landings with GEL™ cushioning.">
+            <button class="add-to-fav"><i class="fas fa-heart"></i></button>
+            <a href="products.html?id=shoe13">
+              <span class="badge">New</span>
+              <img class="product-thumb" src="images\shoe13.webp" alt="SUPERBLAST 2" /></a>
+            <p class="color">7 Colours</p>
+            <h3 class="product-title">SUPERBLAST 2</h3>
+            <p class="category">Men's Running Shoes</p>
+            <p class="new-price">₱ 11,990.00</p>
+            <p class="stars">★★★★★</p>
+            <button class="add-to-cart"><i class="fas fa-shopping-cart"></i></button>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="product-card h-100" data-id="shoe14"
+            data-desc="A lightweight women's runner built for breathability and soft landings with GEL™ cushioning.">
+            <button class="add-to-fav"><i class="fas fa-heart"></i></button>
+            <a href="products.html?id=shoe14">
+              <span class="badge">New</span>
+              <img class="product-thumb" src="images\shoe14.webp" alt="MAGIC SPEED 4" /></a>
+            <p class="color">2 Colours</p>
+            <h3 class="product-title">MAGIC SPEED 4</h3>
+            <p class="category">Women's Running Shoes</p>
+            <p class="new-price">₱ 10,790.00</p>
+            <p class="stars">★★★★★</p>
+            <button class="add-to-cart"><i class="fas fa-shopping-cart"></i></button>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="product-card h-100" data-id="shoe15"
+            data-desc="A lightweight women's runner built for breathability and soft landings with GEL™ cushioning.">
+            <button class="add-to-fav"><i class="fas fa-heart"></i></button>
+            <a href="products.html?id=shoe15">
+              <span class="badge">New</span>
+              <img class="product-thumb" src="images\shoe15.webp" alt="NOOSA TRI 16" /></a>
+            <p class="color">1 Colour</p>
+            <h3 class="product-title">NOOSA TRI 16</h3>
+            <p class="category">Women's Running Shoes</p>
+            <p class="new-price">₱ 9,090.00</p>
+            <p class="stars">★★★★☆</p>
+            <button class="add-to-cart"><i class="fas fa-shopping-cart"></i></button>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="product-card h-100" data-id="shoe16"
+            data-desc="A lightweight women's runner built for breathability and soft landings with GEL™ cushioning.">
+            <button class="add-to-fav"><i class="fas fa-heart"></i></button>
+            <a href="products.html?id=shoe16">
+              <span class="badge">New</span>
+              <img class="product-thumb" src="images\shoe16.webp" alt="GT-2000 14" /></a>
+            <p class="color">2 Colours</p>
+            <h3 class="product-title">GT-2000 14</h3>
+            <p class="category">Men's Running Shoes</p>
+            <p class="new-price">₱ 9,490.00</p>
+            <p class="stars">★★★★☆</p>
+            <button class="add-to-cart"><i class="fas fa-shopping-cart"></i></button>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="product-card h-100" data-id="shoe17"
+            data-desc="A lightweight women's runner built for breathability and soft landings with GEL™ cushioning.">
+            <button class="add-to-fav"><i class="fas fa-heart"></i></button>
+            <a href="products.html?id=shoe17">
+              <span class="badge">New</span>
+              <img class="product-thumb" src="images\shoe17.jpg" alt="GEL-NIMBUS 27" /></a>
+            <p class="color">2 Colours</p>
+            <h3 class="product-title">GEL-NIMBUS 27</h3>
+            <p class="category">Women's Running Shoes</p>
+            <p class="new-price">₱ 10,990.00</p>
+            <p class="stars">★★★★★</p>
+            <button class="add-to-cart"><i class="fas fa-shopping-cart"></i></button>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="product-card h-100" data-id="shoe18"
+            data-desc="A lightweight women's runner built for breathability and soft landings with GEL™ cushioning.">
+            <button class="add-to-fav"><i class="fas fa-heart"></i></button>
+            <a href="products.html?id=shoe18">
+              <span class="badge">New</span>
+              <img class="product-thumb" src="images\shoe18.jpg" alt="SUPERBLAST 2 PARIS" /></a>
+            <p class="color">2 Colours</p>
+            <h3 class="product-title">SUPERBLAST 2 PARIS</h3>
+            <p class="category">Men's Running Shoes</p>
+            <p class="new-price">₱ 13,890.00</p>
+            <p class="stars">★★★★★</p>
+            <button class="add-to-cart"><i class="fas fa-shopping-cart"></i></button>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="product-card h-100" data-id="shoe19"
+            data-desc="A lightweight women's runner built for breathability and soft landings with GEL™ cushioning.">
+            <button class="add-to-fav"><i class="fas fa-heart"></i></button>
+            <a href="products.html?id=shoe19">
+              <span class="badge">New</span>
+              <img class="product-thumb" src="images\shoe19.webp" alt="NETBURNER BALLISTIC4" /></a>
+            <p class="color">1 Colour</p>
+            <h3 class="product-title">NETBURNER BALLISTIC4</h3>
+            <p class="category">Men's Running Shoes</p>
+            <p class="new-price">₱ 12,990.00</p>
+            <p class="stars">★★★★★</p>
+            <button class="add-to-cart"><i class="fas fa-shopping-cart"></i></button>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="product-card h-100" data-id="shoe20"
+            data-desc="A lightweight women's runner built for breathability and soft landings with GEL™ cushioning.">
+            <button class="add-to-fav"><i class="fas fa-heart"></i></button>
+            <a href="products.html?id=shoe20">
+              <span class="badge">New</span>
+              <img class="product-thumb" src="images\shoe20.webp" alt="SKY ELITE FF 3" /></a>
+            <p class="color">1 Colour</p>
+            <h3 class="product-title">SKY ELITE FF 3</h3>
+            <p class="category">Women's Running Shoes</p>
+            <p class="new-price">₱ 10,990.00</p>
+            <p class="stars">★★★★★</p>
+            <button class="add-to-cart"><i class="fas fa-shopping-cart"></i></button>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="product-card h-100" data-id="shoe21"
+            data-desc="A lightweight women's runner built for breathability and soft landings with GEL™ cushioning.">
+            <button class="add-to-fav"><i class="fas fa-heart"></i></button>
+            <a href="products.html?id=shoe21">
+              <span class="badge">New</span>
+              <img class="product-thumb" src="images\shoe21.webp" alt="GEL-ROCKET 12" /></a>
+            <p class="color">2 Colours</p>
+            <h3 class="product-title">GEL-ROCKET 12</h3>
+            <p class="category">Men's Running Shoes</p>
+            <p class="new-price">₱ 7,990.00</p>
+            <p class="stars">★★★★★</p>
+            <button class="add-to-cart"><i class="fas fa-shopping-cart"></i></button>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="product-card h-100" data-id="shoe22"
+            data-desc="A lightweight women's runner built for breathability and soft landings with GEL™ cushioning.">
+            <button class="add-to-fav"><i class="fas fa-heart"></i></button>
+            <a href="products.html?id=shoe22">
+              <span class="badge">New</span>
+              <img class="product-thumb" src="images\shoe22.webp" alt="POWERBREAK FF" /></a>
+            <p class="color">2 Colours</p>
+            <h3 class="product-title">POWERBREAK FF</h3>
+            <p class="category">Women's Running Shoes</p>
+            <p class="new-price">₱ 12,390.00</p>
+            <p class="stars">★★★★★</p>
+            <button class="add-to-cart"><i class="fas fa-shopping-cart"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="New Arrivals">
+    <h6 class="new-arrivals-header">CUSTOMER REVIEWS</h6>
+  </section>
+  <aside class="gray-line"></aside>
+
+  <section class="reviews-section">
+    <section class="reviews">
+
+      <div class="rating-container">
+        <div class="stars">
+          <span class="star" data-value="1">&#9733;</span>
+          <span class="star" data-value="2">&#9733;</span>
+          <span class="star" data-value="3">&#9733;</span>
+          <span class="star" data-value="4">&#9733;</span>
+          <span class="star" data-value="5">&#9733;</span>
+        </div>
+
+
+
+        <p class="rating-text">Rate this Website</p>
+      </div>
+
+
+
+      <div class="review">
+        <div class="review-header">
+          <h3>Jhody Atinon</h3>
+          <span class="verified">VERIFIED PURCHASER</span>
+        </div>
+        <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <h4 class="review-title">Lightweight</h4>
+        <p class="review-date">a month ago</p>
+        <p class="review-text">Amazing shoes.. best pair of sports shoes I’ve ever had.</p>
+        <p class="recommend">&#10003; Yes, I recommend this product.</p>
+        <a href="https://asics.com/au" class="origin-link">Originally posted on asics.com/au</a>
+      </div>
+      <div class="review">
+        <div class="review-header">
+          <h3>Christian Atinon</h3>
+          <span class="verified">VERIFIED PURCHASER</span>
+        </div>
+        <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <h4 class="review-title">Smooth Transactions & Quality Shoes</h4>
+        <p class="review-date">a month ago</p>
+        <p class="review-text">I've only dreamed of actually wearing one of Asics shoes. Then I found it on sale on this
+          website. Thanks!</p>
+        <p class="recommend">&#10003; Yes, I recommend this product.</p>
+        <a href="https://asics.com/au" class="origin-link">Originally posted on asics.com/au</a>
+      </div>
+      <div class="review">
+        <div class="review-header">
+          <ruby>
+            <h3>
+              <rb>田中桜 田中</rb>
+            </h3>
+            <rt>Tanaka Sakura</rt>
+          </ruby>
+
+          <span class="verified">VERIFIED PURCHASER</span>
+        </div>
+        <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <h4 class="review-title">Comfortable & light</h4>
+        <p class="review-date">a month ago</p>
+        <p class="review-text">とても履きやすい！ランニングも楽しくなりました。</p>
+        <p class="recommend">&#10003; Yes, I recommend this product.</p>
+        <a href="https://asics.com/au" class="origin-link">Originally posted on asics.com/au</a>
+      </div>
+      <div class="review">
+        <div class="review-header">
+          <h3>Arthit Phrom</h3>
+          <span class="verified">VERIFIED PURCHASER</span>
+        </div>
+        <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <h4 class="review-title">Solid for daily runs</h4>
+        <p class="review-date">a month ago</p>
+        <p class="review-text">Good cushioning and stable. A bit snug at first but stretched in after two uses.</p>
+        <p class="recommend">&#10003; Yes, I recommend this product.</p>
+        <a href="https://asics.com/au" class="origin-link">Originally posted on asics.com/au</a>
+      </div>
+      <div class="review">
+        <div class="review-header">
+          <h3>Miguel Santos</h3>
+          <span class="verified">VERIFIED PURCHASER</span>
+        </div>
+        <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <h4 class="review-title">Best court shoes I've owned</h4>
+        <p class="review-date">a month ago</p>
+        <p class="review-text">Perfect grip for indoor volleyball. Durable and breathable — very happy with the buy!</p>
+        <p class="recommend">&#10003; Yes, I recommend this product.</p>
+        <a href="https://asics.com/au" class="origin-link">Originally posted on asics.com/au</a>
+      </div>
+
+
+      <div class="review">
+        <div class="review-header">
+          <ruby>
+            <h3>
+              <rb>鈴木 花恵</rb>
+            </h3>
+            <rt>Suzuki Hanae</rt>
+          </ruby>
+          <span class="verified">VERIFIED PURCHASER</span>
+        </div>
+        <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <h4 class="review-title">Stylish + functional</h4>
+        <p class="review-date">a month ago</p>
+        <p class="review-text">
+          デザインがかわいい。クッション性もまずまず。もう少し幅が欲しいかも。
+        </p>
+        <p class="recommend">&#10003; Yes, I recommend this product.</p>
+        <a href="https://asics.co.uk" class="origin-link">Originally posted on asics.co.uk</a>
+      </div>
+    </section>
+  </section>
+
+  <div id="product-modal" class="product-modal" aria-hidden="true">
+    <button id="modal-close" class="return-btn" aria-label="Close modal">
+      <i class="fas fa-arrow-left"></i> Return to Shop
+    </button>
+    <div class="modal-container">
+      <div class="modal-image-area">
+        <img id="modal-image" src="" alt="Product image">
+      </div>
+      <div class="modal-info-area">
+        <h2 id="modal-title">Product Title</h2>
+        <p id="modal-category" class="modal-category">Category</p>
+        <p id="modal-price" class="modal-price">₱ 0.00</p>
+        <p id="modal-desc" class="modal-desc">Product description goes here.</p>
+        <div class="modal-actions">
+          <input id="modal-qty" type="number" value="1" min="1">
+          <button id="modal-add" class="add-to-cart">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div class="row">
+      <div class="col-lg-3 col-md-6 mb-4 footer-col">
+        <h4>Service</h4>
+        <ul>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="shipping.html">Shipping</a></li>
+          <li><a href="returns.html">Returns Policy</a></li>
+          <li><a href="faq.html">FAQ Policy</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3 col-md-6 mb-4 footer-col">
+        <h4>Sizing Guides</h4>
+        <ul>
+          <li><a href="shoesize.html">Size & Fit Guide</a></li>
+          <li><a href="shoesize.html">How to Measure Your Shoes Size</a></li>
+          <li><a href="pronation.html">Pronation Guide</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3 col-md-6 mb-4 footer-col">
+        <h4>About</h4>
+        <ul>
+          <li><a href="aboutpage.html">About ASCEND</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3 col-md-6 mb-4 footer-col footer-logo">
+        <a href="#"><img src="images/ascend logo.png" alt="Ascend Logo"></a>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-12">
+        <div class="copyright">
+          <a href="https://www.asics.com/ph/en-ph/" target="_blank" style="color: inherit; text-decoration: none;">
+            &copy; All rights reserved to the Official website of ASICS
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <a href="#" id="scrollTopBtn" class="opacity-0 invisible" aria-label="Scroll to top">
+
+    <!-- SVG Chevron Icon -->
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5" />
+    </svg>
+  </a>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    xintegrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"></script>
+  <script src="products-data.js"></script>
+  <script src="cart.js"></script>
+  <script src="favourites.js"></script>
+  <script src="notifications.js"></script>
+  <script src="shop.js"></script>
+  <script src="animation.js" defer></script>
+
+</body>
+
+</html>

@@ -1,0 +1,1112 @@
+/* ===================================================================
+   0. GLOBAL STYLES (RESETS, FONTS, BODY)
+=================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #ffffff;
+  color: #222;
+  /* ===== ✅ NEW: Global Fluid Font Size ===== */
+  /* This scales the base font from 14px (0.875rem) to 17px (1.0625rem) */
+  /* All 'rem' units on the site will now scale with it. */
+  font-size: clamp(0.875rem, 0.8rem + 0.5vw, 1.0625rem);
+}
+
+/* ===== ✅ NEW: Animation Keyframes ===== */
+/* Defines the "float up" animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+    /* Start 20px down */
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    /* End at original position */
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* ===================================================================
+   1. REUSABLE COMPONENTS (FOR ALL PAGES)
+=================================================================== */
+
+/* --- 1.1 Navbar & Header --- */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  z-index: 1000;
+  padding: 0;
+}
+
+header.scrolled {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  transition: all 0.25s ease;
+}
+
+.navbar {
+  background-color: var(--white);
+  box-shadow: var(--shadow);
+  padding: 15px 0;
+}
+
+.navbar-brand img {
+  margin: 0;
+  padding-bottom: 15px;
+  height: 3.5rem;
+}
+
+.nav-link {
+  color: #1c1c1c;
+  font-weight: 500;
+  margin: 0 10px;
+  transition: all 0.3s;
+}
+
+.nav-link.active,
+.nav-link:focus,
+.nav-link:hover {
+  color: #f9c300 !important;
+  /* Example: gold on hover/active */
+}
+
+.btn-login {
+  background-color: #f9c300;
+  color: #121212;
+  border-radius: 100px;
+  padding: 8px 20px;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+
+.btn-login:hover {
+  background-color: #f5b400;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.search-form {
+  position: relative;
+  margin-right: 15px;
+}
+
+.search-form input {
+  border-radius: 30px;
+  padding-left: 20px;
+  border: 1px solid #e0e0e0;
+}
+
+.search-form button {
+  position: absolute;
+  right: 5px;
+  top: 5px;
+  background: var(--primary-gold);
+  border: none;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  color: var(--dark-text);
+}
+
+.cart-btn {
+  background: none;
+  border: none;
+  position: relative;
+}
+
+.cart-btn,
+.cart-btn:focus {
+  background: none;
+  box-shadow: none;
+  outline: none;
+  border: none;
+  position: relative;
+}
+
+.cart-btn:hover {
+  color: #f9c300;
+}
+
+.cart-btn .fa-shopping-cart,
+.cart-btn .fa-heart {
+  font-size: 1rem;
+}
+
+.span .cart-count,
+.cart-count {
+  position: absolute;
+  top: -9px;
+  right: -12px;
+  background-color: red;
+  color: rgb(255, 255, 255);
+  border-radius: 50%;
+  width: 17px;
+  height: 18px;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+/* --- 1.2 Sidebars (Cart & Favourites) --- */
+/* Note: #cart-sidebar and #fav-sidebar share these classes */
+.cart-sidebar {
+  position: fixed;
+  right: -420px;
+  top: 0;
+  width: 420px;
+  height: 100vh;
+  background: #fff;
+  box-shadow: -16px 0 40px rgba(0, 0, 0, 0.12);
+  transition: right .28s ease;
+  z-index: 9998;
+  display: flex;
+  flex-direction: column;
+}
+
+.cart-sidebar.open {
+  right: 0;
+}
+
+.cart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px;
+  border-bottom: 1px solid #eee;
+}
+
+.cart-items {
+  padding: 16px;
+  overflow: auto;
+  flex: 1;
+}
+
+.cart-footer {
+  padding: 16px;
+  border-top: 1px solid #eee;
+}
+
+.cart-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+  align-items: flex-start;
+}
+
+.cart-thumb {
+  width: 78px;
+  height: 78px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.cart-info {
+  flex: 1;
+}
+
+.cart-title {
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.cart-price {
+  font-size: 0.95rem;
+  color: #f90000;
+  margin-bottom: 6px;
+}
+
+.cart-controls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.cart-controls button {
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: #f2f2f2;
+  border: 0;
+  cursor: pointer;
+}
+
+.qty-input {
+  width: 56px;
+  padding: 6px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  text-align: center;
+}
+
+.checkout-btn {
+  background: #f5b400;
+  color: #fff;
+  padding: 12px;
+  border-radius: 10px;
+  border: 0;
+  width: 100%;
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+
+.clear-cart {
+  background: transparent;
+  border: 1px solid #ccc;
+  padding: 10px;
+  border-radius: 8px;
+  width: 100%;
+}
+
+.close-cart {
+  background: transparent;
+  border: 0;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* --- 1.3 Product Modal --- */
+.product-modal,
+.product-modal.fullscreen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 9999;
+  /* ADDED for mobile scrolling */
+  padding-top: 60px;
+  /* Space for close button */
+  overflow-y: auto;
+}
+
+.product-modal.fullscreen {
+  flex-direction: column;
+  justify-content: flex-start;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  color: #111;
+  overflow-y: auto;
+}
+
+.product-modal.open,
+.product-modal.fullscreen.open {
+  display: flex;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.modal-container {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 60px 40px;
+  gap: 40px;
+  /* ADDED for mobile */
+  background: #fff;
+  border-radius: 16px;
+  width: 90%;
+  max-width: 1000px;
+  /* Max width on desktop */
+  margin: auto 0;
+  /* Center it */
+}
+
+.modal-image-area {
+  flex: 1;
+  min-width: 320px;
+  max-width: 600px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-image-area img {
+  width: 100%;
+  max-width: 520px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  margin-top: 20px;
+}
+
+.modal-info-area {
+  flex: 1;
+  max-width: 500px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.modal-info-area h2 {
+  /* ✅ REPLACED static font-size and media queries with clamp() */
+  font-size: clamp(1.5rem, 1rem + 3vw, 2rem);
+  font-weight: 700;
+}
+
+.modal-info-area .modal-category {
+  color: #777;
+  font-size: 1rem;
+}
+
+.modal-info-area .modal-price {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #f90000;
+}
+
+.modal-info-area .modal-desc {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #333;
+  margin: 10px 0 20px;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.modal-actions input {
+  width: 70px;
+  text-align: center;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 6px;
+}
+
+/* This is the MODAL's "Add to Cart" button */
+.modal-actions .add-to-cart {
+  background: #f9c300;
+  color: #000;
+  border: none;
+  border-radius: 30px;
+  padding: 10px 20px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  position: relative;
+  opacity: 1;
+  transform: none;
+  width: auto;
+  height: auto;
+  font-size: 14px;
+}
+
+.modal-actions .add-to-cart:hover {
+  background: #f5b400;
+  transform: translateY(-2px);
+}
+
+
+/* --- 1.4 Notifications (✅ FIXED) --- */
+/* This style targets ANY element with the class ".cart-notification" */
+.cart-notification {
+  position: fixed;
+  bottom: 30px;
+  /* Positioned at the bottom */
+  right: 30px;
+  /* Positioned at the right */
+  background: #1a1a1a;
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  z-index: 10000;
+
+  /* Start hidden and slightly down */
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity .25s ease, transform .25s ease;
+
+  pointer-events: none;
+}
+
+.cart-notification.show {
+  opacity: 1;
+  transform: translateY(0);
+  /* Moves to its final position */
+  pointer-events: auto;
+}
+
+
+/* ===================================================================
+   2. SHOP-PAGE SPECIFIC STYLES
+=================================================================== */
+
+/* --- 2.1 Layout & Dividers --- */
+.nav-line,
+.gray-line {
+  display: block;
+  width: 90%;
+  border-radius: 1px;
+  margin: 0 auto 20px;
+}
+
+.nav-line {
+  height: 1px;
+  background-color: #f9c300;
+}
+
+.gray-line {
+  height: 2px;
+  background-color: #4a494625;
+}
+
+/* --- 2.2 Video Ad --- */
+.vid-ad {
+  margin-bottom: 8rem;
+  margin-top: 90px;
+  position: relative;
+  /* ✅ ADDED for overlay positioning */
+}
+
+.vid-ad video {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+  display: center;
+  align-items: center;
+  justify-content: center;
+  filter: brightness(0.5);
+  /* Darken video to make text pop */
+}
+
+/* Video Overlay Text */
+.video-overlay-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  text-align: center;
+  width: 90%;
+}
+
+.video-h1 {
+  font-size: clamp(2.5rem, 1rem + 8vw, 5rem);
+  font-weight: 700;
+  color: #f9c300;
+  text-shadow: 2px 2px 0 #ffeb92, 0 8px 30px rgba(0, 0, 0, 0.3);
+  /* Added shadow */
+  margin-bottom: 10px;
+  opacity: 0;
+  animation: fadeInUp 1.5s ease-out 0.3s forwards;
+  /* Eases upward on load */
+}
+
+.video-h2 {
+  /* ✅ REPLACED static font-size and media queries with clamp() */
+  font-size: clamp(1.2rem, 0.5rem + 4vw, 2rem);
+  font-weight: 700;
+  color: #ffffff;
+  /* White text */
+  text-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  animation: fadeInUp 1.7s ease-out 0.5s forwards;
+  /* Eases upward on load */
+}
+
+/* --- 2.3 Section Headers --- */
+.new-arrivals-header,
+.customer-reviews {
+  text-align: center;
+  font-family: 'Poppins', sans-serif;
+  margin-top: 10rem;
+}
+
+.new-arrivals-header {
+  /* ✅ REPLACED static font-size with clamp() */
+  font-size: clamp(1.8rem, 1.5rem + 2vw, 2.3rem);
+  margin-bottom: 10px;
+  color: #141414;
+  font-weight: 700;
+}
+
+.new-arrivals-header span {
+  color: rgb(141, 8, 8);
+}
+
+.customer-reviews {
+  /* ✅ REPLACED static font-size with clamp() */
+  font-size: clamp(1.2rem, 1rem + 1vw, 1.4rem);
+  margin-bottom: 10px;
+  color: #333;
+}
+
+/* --- 2.4 Product Grid & Cards --- */
+.product-section {
+  margin-bottom: 10rem;
+  margin-top: 10rem;
+}
+
+.product-card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  position: relative;
+  flex-direction: column;
+  align-items: center;
+  transition: all 0.25s ease;
+  text-align: center;
+  /* 🟢 centers all text inside */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* 🟢 centers horizontally */
+  justify-content: flex-start;
+  padding: 15px;
+  border-radius: 10px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  /* height: 100% is set by h-100 class in HTML */
+}
+
+.product-card:hover {
+  transform: translateY(-6px) scale(1.03);
+  box-shadow: 0 10px 24px rgba(249, 195, 0, 0.25);
+}
+
+/* Remove link underline + default blue color */
+.product-card a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.product-card a:hover {
+  text-decoration: none;
+  color: inherit;
+}
+
+.product-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: contain;
+  border-radius: 20px;
+  display: block;
+}
+
+.product-card h3 {
+  font-size: 1.1rem;
+  margin: 10px 0;
+  color: #333;
+}
+
+.badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #f9c300;
+  color: #fff;
+  font-size: 0.8rem;
+  padding: 5px 10px;
+  border-radius: 8px;
+}
+
+.color {
+  font-size: 0.9rem;
+  color: #555;
+  margin: 0;
+}
+
+.category {
+  color: #777;
+  font-size: 0.9rem;
+  margin: 4px 0;
+}
+
+.old-price {
+  font-weight: 200px;
+  font-size: 13px;
+  margin: 2px 0;
+  color: #555555e8;
+}
+
+.new-price {
+  font-weight: bold;
+  color: #f90000;
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+.stars {
+  color: #f9c300;
+  font-size: 1.2rem;
+}
+
+/* === 🔶 MODIFIED SECTION START === */
+
+/* This rule styles the button on the PRODUCT CARD */
+.product-card .add-to-cart {
+  /* ✅ MODIFIED: "transparent bg" (like fav button) */
+  background-color: #ffffff;
+  color: #5c5c5c;
+  /* Grey icon (like fav button) */
+  border: 1px solid #eee;
+  /* Added border (like fav button) */
+  cursor: pointer;
+
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  position: absolute;
+  /* ✅ MODIFIED: Positioned below fav button */
+  top: 70px;
+  /* 15px (fav top) + 45px (fav height) + 10px (gap) */
+  right: 20px;
+  z-index: 2;
+
+  /* Animation styles */
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.3s ease;
+  margin-top: 0;
+}
+
+.product-card .add-to-cart:hover {
+  /* ✅ MODIFIED: Gold hover (as requested) */
+  background-color: #f5b400;
+  color: #121212;
+  /* Black icon for contrast */
+  border-color: #f5b400;
+  /* Match gold bg */
+  transform: translateY(0) scale(1.05);
+}
+
+/* Favourite Button on Card */
+.add-to-fav {
+  background-color: #ffffff;
+  color: #5c5c5c;
+  /* Start as grey */
+  border: 1px solid #eee;
+  cursor: pointer;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  top: 15px;
+  /* Position at the top */
+  right: 20px;
+  z-index: 2;
+  opacity: 0;
+  /* Hide by default */
+  transform: translateY(10px);
+  transition: all 0.3s ease;
+}
+
+.add-to-fav:hover {
+  background-color: #f0f0f0;
+  color: #ff4040;
+  /* Red on hover */
+  transform: translateY(0) scale(1.05);
+}
+
+/* This class will be added by JS */
+.add-to-fav.active {
+  color: #ff4040;
+  /* Stay red when active */
+}
+
+/* Show both buttons on card hover */
+.product-card:hover .add-to-cart,
+.product-card:hover .add-to-fav {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* === 🔶 MODIFIED SECTION END === */
+
+
+/* --- 2.5 Reviews & Ratings --- */
+.rating-container {
+  text-align: center;
+  margin: 30px auto;
+  width: 100%;
+}
+
+.stars {
+  display: inline-flex;
+  gap: 8px;
+  cursor: pointer;
+  color: #f9c300;
+  font-size: 1.2rem;
+}
+
+.star {
+  font-size: 2rem;
+  color: #ccc;
+  transition: color 0.2s;
+}
+
+.star.hover,
+.star.active {
+  color: #f9c300;
+}
+
+.rating-text {
+  margin-top: 10px;
+  font-size: 1rem;
+  color: #333;
+}
+
+.reviews-section {
+  padding: 40px 10%;
+  background-color: #ffffff;
+  border-radius: 0 0 20px 20px;
+  margin-top: 20px;
+  margin-bottom: 15rem;
+}
+
+.reviews {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.review {
+  width: calc(45% - 15px);
+  margin: 0;
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  position: relative;
+}
+
+.review::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 10px;
+  border-style: solid;
+  border-color: #fff transparent transparent transparent;
+}
+
+.review-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+
+.review-header h3 {
+  margin: 0;
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+
+.verified {
+  background-color: #eaf8ef;
+  color: #00754a;
+  font-size: 0.8rem;
+  padding: 3px 8px;
+  border-radius: 5px;
+  margin-left: 10px;
+}
+
+.review-stars {
+  color: #f9c300;
+  font-size: 1.2rem;
+}
+
+.review-title {
+  font-weight: 500;
+  font-size: 1rem;
+  color: #333;
+  margin: 10px 0;
+}
+
+.review-date {
+  color: #aaa;
+  font-size: 0.8rem;
+}
+
+.review-text {
+  margin: 10px 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.recommend {
+  color: #00754a;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.origin-link {
+  display: inline-block;
+  margin-top: 5px;
+  color: #00754a;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.origin-link:hover {
+  text-decoration: underline;
+}
+
+
+/* ===================================================================
+   3. FOOTER
+=================================================================== */
+footer {
+  margin-top: auto;
+  background-color: #1c1c1c;
+  padding: 40px 10%;
+  border-radius: 30px 30px 0 0;
+}
+
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+.footer-col h4 {
+  position: relative;
+  margin-bottom: 18px;
+  margin-top: 0;
+  font-size: 22px;
+  font-weight: 500;
+  color: #f9c300;
+  text-transform: capitalize;
+}
+
+.footer-col h4::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -10px;
+  height: 2px;
+  width: 40px;
+  background-color: #ffffff;
+}
+
+.footer-col ul {
+  padding-left: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.footer-col li {
+  margin-bottom: 8px;
+}
+
+.footer-col li a {
+  font-size: 16px;
+  text-transform: capitalize;
+  text-decoration: none;
+  color: #ffffff;
+  display: block;
+  transition: all 0.3s ease;
+}
+
+.footer-col li a:hover {
+  color: #f9c300;
+  padding-left: 8px;
+}
+
+.footer-logo img {
+  width: 200px;
+  height: auto;
+  display: block;
+  margin-left: auto;
+}
+
+.copyright {
+  width: 100%;
+  color: #f9c300;
+  margin-top: 20px;
+}
+
+/* SCROLL-UP */
+#scrollTopBtn {
+  /* Positioning */
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  background-color: #f9c300;
+  color: #ffffff;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease-in-out;
+}
+
+#scrollTopBtn:hover {
+  background-color: #e0b000;
+  /* Darker hover color */
+}
+
+#scrollTopBtn svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.opacity-0 {
+  opacity: 0;
+}
+
+.invisible {
+  visibility: hidden;
+}
+
+.opacity-100 {
+  opacity: 1;
+}
+
+.visible {
+  visibility: visible;
+}
+
+
+/* ===================================================================
+   4. RESPONSIVE MEDIA QUERIES
+=================================================================== */
+
+@media (max-width: 900px) {
+  .modal-info-area {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .review {
+    width: 90%;
+    /* Full width on mobile */
+  }
+
+  /* --- Cart Sidebar (Responsive) --- */
+  .cart-sidebar {
+    width: 100%;
+    right: -100%;
+  }
+
+  /* --- Product Modal (Responsive) --- */
+  .modal-container {
+    flex-direction: column;
+    padding: 20px;
+    width: 95%;
+    /* Make modal almost full width */
+    margin-top: 20px;
+    margin-bottom: 20px;
+  }
+
+  .modal-image-area img {
+    margin-top: 0;
+  }
+
+  .modal-actions {
+    flex-direction: column;
+    /* Stack controls */
+    align-items: stretch;
+    /* Make button/input full width */
+  }
+
+  /* This ensures the modal's button is reset */
+  .modal-actions .add-to-cart {
+    order: -1;
+    /* Put button above quantity input */
+    transform: none;
+    /* Reset transform */
+  }
+
+  .modal-actions .add-to-cart:hover {
+    transform: translateY(-2px);
+    /* Keep original modal button hover */
+  }
+
+  .return-btn {
+    top: 10px;
+    left: 10px;
+    padding: 4px 10px;
+  }
+}
+
+@media(max-width: 740px) {
+
+  /* Footer responsive */
+  .footer-col {
+    width: 50%;
+    margin-bottom: 30px;
+    text-align: center;
+  }
+
+  .footer-col h4::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -10px;
+    height: 2px;
+    width: 40px;
+    background-color: #ffffff;
+  }
+
+  x .footer-col ul {
+    display: inline-block;
+    /* Keeps the list block centered */
+    text-align: left;
+    /* Aligns the text inside the list to the left */
+  }
+}
+
+@media(max-width: 555px) {
+  .footer-col {
+    width: 100%;
+  }
+}

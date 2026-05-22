@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About | ASCEND</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css">
+
+  <link rel="stylesheet" href="aboutpage.css">
+</head>
+
+<body>
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+      <div class="container">
+        <a class="navbar-brand" href="home.html">
+          <img src="images/ascend logo.png" alt="Ascend Logo" height="30" class="d-inline-block align-text-top">
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+          <i class="fas fa-bars"></i>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav me-auto">
+            <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+            <li class="nav-item"><a class="nav-link active" href="aboutpage.html">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="shop.html">Sports</a></li>
+          </ul>
+
+          <div class="d-flex align-items-center">
+            <form class="search-form d-none d-md-flex" onsubmit="return false;">
+              <input id="site-search" type="text" class="form-control" placeholder="Search products...">
+              <button id="clear-search" type="button"><i class="fas fa-times"></i></button>
+            </form>
+
+            <a href="index.html" class="btn btn-login me-3">SIGN OUT</a>
+
+            <button id="fav-btn" class="cart-btn me-3" aria-label="Open favourites">
+              <i class="fas fa-heart"></i>
+              <span id="fav-count" class="cart-count">0</span>
+            </button>
+
+            <button id="cart-btn" class="cart-btn" aria-label="Open cart">
+              <i class="fas fa-shopping-cart"></i>
+              <span id="cart-count" class="cart-count">0</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <aside id="cart-sidebar" class="cart-sidebar" aria-hidden="true">
+    <div class="cart-header">
+      <h3>Your Cart</h3>
+      <button id="close-cart" class="btn btn-light btn-lg p-0 ms-2" style="width:48px; height:48px; border-radius:50%;"
+        aria-label="Close cart">
+        <i class="fas fa-times fa-2x"></i>
+      </button>
+    </div>
+    <div id="cart-items" class="cart-items"></div>
+    <div class="cart-footer">
+      <div class="cart-summary">
+        <div>Subtotal</div>
+        <div id="cart-subtotal">₱ 0.00</div>
+      </div>
+      <button onclick="goToCheckout()" id="checkout-btn" class="checkout-btn" href="checkout.html">Checkout</button>
+      <button id="clear-cart" class="clear-cart">Clear Cart</button>
+    </div>
+  </aside>
+
+  <aside id="fav-sidebar" class="cart-sidebar" aria-hidden="true">
+    <div class="cart-header">
+      <h3>Your Favourites</h3>
+      <button id="close-fav" class="btn btn-light btn-lg p-0 ms-2" style="width:48px; height:48px; border-radius:50%;"
+        aria-label="Close favourites">
+        <i class="fas fa-times fa-2x"></i>
+      </button>
+    </div>
+    <div id="fav-items" class="cart-items">
+    </div>
+    <div class="cart-footer">
+      <button id="clear-fav" class="clear-cart">Clear Favourites</button>
+    </div>
+  </aside>
+
+  <div id="cart-notification" class="cart-notification">✅ Added to cart!</div>
+  <div id="fav-notification" class="cart-notification" style="top: 80px;">❤️ Added to favourites!</div>
+
+
+  <div class="space-content"></div>
+
+  <div class="welcome-banner" data-aos="fade-right" data-aos-duration="800">
+    <h3 class="typing-text">QUALITY AND
+      <h3 class="typing-text">PERFOMANCE
+        <h3 class="typing-text">FOR THE <br><span></span></h3>
+        <span></span>
+
+  </div>
+
+
+
+
+
+  <section class="about-header">
+    <h1>About Ascend</h1>
+  </section>
+
+  <section class="feature-section text-light">
+    <div class="container-fluid">
+      <div class="row align-items-center">
+
+        <div class="col-lg-6 p-0" data-aos="fade-right" data-aos-duration="800">
+          <video class="img-fluid" autoplay loop muted playsinline>
+            <source src="images/mizuno-ad.mp4" type="video/mp4">
+          </video>
+        </div>
+
+        <div class="col-lg-6 feature-text-box" data-aos="fade-left" data-aos-duration="800" data-aos-delay="200">
+          <div class="feature-text-content">
+            <h2>OUR MISSION</h2>
+            <p>Ascend has been crafting performance-driven sportswear and gear for over a decade. Innovation fuels our
+              design philosophy, transforming how athletes move, train, and compete.</p>
+            <p>Our mission is to push boundaries—creating gear that empowers athletes and active individuals to reach
+              their full potential.</p>
+            <a href="shop.html" class="btn btn-outline-light mt-3">Explore Gear</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="feature-section text-light">
+    <div class="container-fluid">
+      <div class="row align-items-center flex-lg-row-reverse">
+
+        <div class="col-lg-6 p-0" data-aos="fade-left" data-aos-duration="800">
+          <video class="img-fluid" autoplay loop muted playsinline>
+            <source src="images/asics-video-ad.mp4" type="video/mp4">
+          </video>
+        </div>
+
+        <div class="col-lg-6 feature-text-box" data-aos="fade-right" data-aos-duration="800" data-aos-delay="200">
+          <div class="feature-text-content">
+            <h2>PHILOSOPHY</h2>
+            <p>Grounded in science and shaped by athlete insight, our philosophy centers on continuous innovation. We
+              believe in crafting products that support both physical excellence and mental resilience.</p>
+            <p>"Ascend is more than a brand; it’s a commitment to elevating every athlete’s journey."</p>
+            <a href="home.html" class="btn btn-outline-light mt-3">Join the Community</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="about-header">
+    <h1>Our Variations</h1>
+  </section>
+  <section class="ascend-definition" id="ascend-definitions">
+    <dl>
+      <dt data-aos="fade-up" data-aos-anchor="#ascend-definitions" data-aos-delay="100">ASCEND</dt>
+      <dd data-aos="fade-up" data-aos-anchor="#ascend-definitions" data-aos-delay="150">A premium sports brand known for
+        its innovative designs and performance-driven footwear made for athletes and
+        active individuals.</dd>
+
+      <dt data-aos="fade-up" data-aos-anchor="#ascend-definitions" data-aos-delay="200">Ascend RunPro Series</dt>
+      <dd data-aos="fade-up" data-aos-anchor="#ascend-definitions" data-aos-delay="250">A line of lightweight running
+        shoes designed for speed, breathability, and ultimate comfort during
+        long-distance runs.</dd>
+
+      <dt data-aos="fade-up" data-aos-anchor="#ascend-definitions" data-aos-delay="300">Ascend CourtMaster</dt>
+      <dd data-aos="fade-up" data-aos-anchor="#ascend-definitions" data-aos-delay="350">Durable indoor and outdoor court
+        shoes engineered for volleyball and basketball players who demand stability
+        and grip.</dd>
+
+      <dt data-aos="fade-up" data-aos-anchor="#ascend-definitions" data-aos-delay="400">Ascend TrailForce</dt>
+      <dd data-aos="fade-up" data-aos-anchor="#ascend-definitions" data-aos-delay="450">High-traction trail shoes built
+        to withstand rugged terrains, providing support for hikers and outdoor
+        adventurers.</dd>
+
+      <dt data-aos="fade-up" data-aos-anchor="#ascend-definitions" data-aos-delay="500">Ascend Vision</dt>
+      <dd data-aos="fade-up" data-aos-anchor="#ascend-definitions" data-aos-delay="550">The brand’s mission to empower
+        athletes to go beyond limits — to rise, perform, and ASCEND toward excellence.
+      </dd>
+    </dl>
+  </section>
+
+  <div class="feature-text-box" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">
+    <div id="ascend-logo">ascend</div>
+    <div class="ascend-logo-controls">
+      <button class="btn btn-outline-light blue me-2" onclick="changeColor('blue')">Blue</button>
+      <button class="btn btn-outline-light white me-2" onclick="changeColor('white')">White</button>
+      <button class="btn btn-outline-light gold me-2" onclick="changeColor('gold')">Gold</button>
+    </div>
+  </div>
+
+
+
+
+  <script>
+    function changeColor(color) {
+      document.getElementById('ascend-logo').style.color = color;
+    }
+  </script>
+
+  <footer>
+    <div class="row">
+      <div class="col-lg-3 col-md-6 mb-4 footer-col">
+        <h4>Service</h4>
+        <ul>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="shipping.html">Shipping</a></li>
+          <li><a href="returns.html">Returns Policy</a></li>
+          <li><a href="faq.html">FAQ Policy</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3 col-md-6 mb-4 footer-col">
+        <h4>Sizing Guides</h4>
+        <ul>
+          <li><a href="shoesize.html">Size & Fit Guide</a></li>
+          <li><a href="shoesize.html">How to Measure Your Shoe Size</a></li>
+          <li><a href="pronation.html">Pronation Guide</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3 col-md-6 mb-4 footer-col">
+        <h4>About</h4>
+        <ul>
+          <li><a href="aboutpage.html">About ASCEND</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3 col-md-6 mb-4 footer-col footer-logo">
+        <a href="#"><img src="images/ascend logo.png" alt="Ascend Logo"></a>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-12">
+        <div class="copyright">
+          <a href="https://www.asics.com/ph/en-ph/" target="_blank" style="color: inherit; text-decoration: none;">
+            &copy; All rights reserved to the Official website of ASICS
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <a href="#" id="scrollTopBtn" class="opacity-0 invisible" aria-label="Scroll to top">
+
+    <!-- SVG Chevron Icon -->
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5" />
+    </svg>
+  </a>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script src="products-data.js"></script>
+  <script src="cart.js"></script>
+  <script src="favourites.js"></script>
+  <script src="notifications.js"></script>
+  <script src="shop.js"></script>
+  <script src="animation.js"></script>
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+  <script>
+    AOS.init();
+  </script>
+
+</body>
+
+</html>

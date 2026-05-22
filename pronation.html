@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pronation Guide | ASCEND</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <!-- AOS Animation Library -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css">
+
+    <link rel="stylesheet" href="pronation.css">
+
+</head>
+
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+            <div class="container">
+                <a class="navbar-brand" href="home.html">
+                    <img src="images/ascend logo.png" alt="Ascend Logo" height="30"
+                        class="d-inline-block align-text-top">
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <!-- Use Font Awesome icon -->
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+                        <li class="nav-item"><a class="nav-link" href="aboutpage.html">About</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="pronation.html">Pronation Policy</a></li>
+                    </ul>
+
+                    <div class="d-flex align-items-center">
+                        <form class="search-form d-none d-md-flex" onsubmit="return false;">
+                            <input id="site-search" type="text" class="form-control" placeholder="Search products...">
+                            <button id="clear-search" type="button"><i class="fas fa-times"></i></button>
+                        </form>
+
+                        <a href="index.html" class="btn btn-login me-3">SIGN OUT</a>
+
+                        <button id="fav-btn" class="cart-btn me-3" aria-label="Open favourites">
+                            <i class="fas fa-heart"></i>
+                            <span id="fav-count" class="cart-count">0</span>
+                        </button>
+
+                        <button id="cart-btn" class="cart-btn" aria-label="Open cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span id="cart-count" class="cart-count">0</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <aside id="cart-sidebar" class="cart-sidebar" aria-hidden="true">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button id="close-cart" class="btn btn-light btn-lg p-0 ms-2"
+                style="width:48px; height:48px; border-radius:50%;" aria-label="Close cart">
+                <i class="fas fa-times fa-2x"></i>
+            </button>
+        </div>
+        <div id="cart-items" class="cart-items"></div>
+        <div class="cart-footer">
+            <div class="cart-summary">
+                <div>Subtotal</div>
+                <div id="cart-subtotal">₱ 0.00</div>
+            </div>
+            <button onclick="goToCheckout()" id="checkout-btn" class="checkout-btn">Checkout</button>
+            <button id="clear-cart" class="clear-cart">Clear Cart</button>
+        </div>
+    </aside>
+
+    <aside id="fav-sidebar" class="cart-sidebar" aria-hidden="true">
+        <div class="cart-header">
+            <h3>Your Favourites</h3>
+            <button id="close-fav" class="btn btn-light btn-lg p-0 ms-2"
+                style="width:48px; height:48px; border-radius:50%;" aria-label="Close favourites">
+                <i class="fas fa-times fa-2x"></i>
+            </button>
+        </div>
+        <div id="fav-items" class="cart-items">
+        </div>
+        <div class="cart-footer">
+            <button id="clear-fav" class="clear-cart">Clear Favourites</button>
+        </div>
+    </aside>
+
+    <div id="cart-notification" class="cart-notification">✅ Added to cart!</div>
+    <div id="fav-notification" class="cart-notification" style="top: 80px;">❤️ Added to favourites!</div>
+
+    <!-- Space for fixed header -->
+    <div class="space-content"></div>
+
+    <!-- Main Title -->
+    <section class="container-fluid" data-aos="fade-down">
+        <div class="row">
+            <div class="col-12">
+                <h1 class="main-title text-center">UNDERSTAND PRONATION</h1>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container">
+        <div class="pronation-content">
+
+            <section class="pronation-section text-center" data-aos="fade-up" data-aos-delay="100">
+                <h2>WHAT IS PRONATION?</h2>
+                <p class="lead">Pronation is the natural inward roll of your foot as it strikes the ground. It's a
+                    normal part of your body's shock-absorption system. Understanding your pronation type is the key to
+                    finding the right running shoe and preventing injuries.</p>
+                <hr class="gold-hr">
+            </section>
+
+            <section class="pronation-section" data-aos="fade-up" data-aos-delay="150">
+                <h2 class="text-center">THE THREE TYPES OF PRONATION</h2>
+                <div class="row g-4 mt-3">
+
+                    <!-- Card 1: Underpronation -->
+                    <div class="col-lg-4 d-flex" data-aos="fade-up" data-aos-delay="200">
+                        <div class="pronation-card">
+                            <img src="images/underp.gif" class="card-img-top" alt="Underpronation diagram">
+                            <div class="card-body">
+                                <h3 class="card-title">UNDERPRONATION (SUPINATION)</h3>
+                                <p class="card-text">Your foot rolls outwards. The outside of your heel hits the ground
+                                    at an increased angle, and the shock is concentrated on the outer edge of your foot.
+                                    This is common for runners with high arches.</p>
+                                <h5 class="recommendation-title">SHOE RECOMMENDATION:</h5>
+                                <p class="card-text">Look for <strong>Cushioned</strong> shoes (or 'Neutral') with
+                                    plenty of flexibility and shock absorption to encourage a more natural foot motion.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Neutral -->
+                    <div class="col-lg-4 d-flex" data-aos="fade-up" data-aos-delay="300">
+                        <div class="pronation-card">
+                            <img src="images/neutral.gif" class="card-img-top" alt="Neutral pronation diagram">
+                            <div class="card-body">
+                                <h3 class="card-title">NEUTRAL</h3>
+                                <p class="card-text">Your foot rolls inward an ideal amount (about 15%) to absorb shock
+                                    and keep your body aligned. Your foot lands on the outside of the heel and then
+                                    rolls evenly to push off from the center of your forefoot.</p>
+                                <h5 class="recommendation-title">SHOE RECOMMENDATION:</h5>
+                                <p class="card-text">You're versatile. <strong>Neutral</strong> shoes are your best bet,
+                                    as they offer a good blend of cushioning and support without interfering with your
+                                    natural gait.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Overpronation -->
+                    <div class="col-lg-4 d-flex" data-aos="fade-up" data-aos-delay="400">
+                        <div class="pronation-card">
+                            <img src="images/overp.gif" class="card-img-top" alt="Overpronation diagram">
+                            <div class="card-body">
+                                <h3 class="card-title">OVERPRONATION</h3>
+                                <p class="card-text">Your foot rolls excessively inward. After your heel strikes the
+                                    ground, your foot continues to roll, and the shock is absorbed by your inner ankle
+                                    and arch. This is common for runners with flat feet.</p>
+                                <h5 class="recommendation-title">SHOE RECOMMENDATION:</h5>
+                                <p class="card-text">Look for <strong>Stability</strong> shoes. These shoes have
+                                    features like guide rails or medial posts to help control the inward rolling and
+                                    provide structured support.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <section class="pronation-section text-center" data-aos="fade-up" data-aos-delay="200">
+                <hr class="gold-hr">
+                <h2>HOW TO FIND YOUR PRONATION TYPE</h2>
+                <p class="lead">The easiest way to check is the "Wet Test".</p>
+                <ol class="text-start w-75 mx-auto mt-3">
+                    <li>Pour a thin layer of water into a pan.</li>
+                    <li>Wet the sole of your foot.</li>
+                    <li>Step onto a dry piece of cardboard or heavy paper.</li>
+                    <li>Step off and look at the footprint.</li>
+                </ol>
+                <p class="mt-3"><strong>High Arch (Underpronation):</strong> You'll see only your heel, the ball of your
+                    foot, and your toes. <br>
+                    <strong>Normal Arch (Neutral):</strong> You'll see a distinct curve along your inner arch connecting
+                    your heel and forefoot. <br>
+                    <strong>Low Arch / Flat Foot (Overpronation):</strong> You'll see almost your entire footprint, with
+                    very little curve at the arch.
+                </p>
+                <a href="shop.html" class="btn btn-login btn-lg mt-4">Find Your Perfect Shoe</a>
+            </section>
+
+        </div>
+    </main>
+
+
+    <footer>
+        <div class="row">
+            <div class="col-lg-3 col-md-6 mb-4 footer-col">
+                <h4>Service</h4>
+                <ul>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="shipping.html">Shipping</a></li>
+                    <li><a href="returns.html">Returns Policy</a></li>
+                    <li><a href="faq.html">FAQ Policy</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4 footer-col">
+                <h4>Sizing Guides</h4>
+                <ul>
+                    <li><a href="shoesize.html">Size & Fit Guide</a></li>
+                    <li><a href="shoesize.html">How to Measure Your Shoe Size</a></li>
+                    <li><a href="pronation_guide.html">Pronation Guide</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4 footer-col">
+                <h4>About</h4>
+                <ul>
+                    <li><a href="aboutpage.html">About ASCEND</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4 footer-col footer-logo">
+                <a href="#"><img src="images/ascend logo.png" alt="Ascend Logo"></a>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12">
+                <div class="copyright">
+                    <a href="https://www.asics.com/ph/en-ph/" target="_blank"
+                        style="color: inherit; text-decoration: none;">
+                        &copy; All rights reserved to the Official website of ASICS
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll-Up Button -->
+    <a href="#" id="scrollTopBtn" class="opacity-0 invisible" aria-label="Scroll to top">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5" />
+        </svg>
+    </a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- AOS Init -->
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        AOS.init();
+    </script>
+
+    <!-- Site Scripts -->
+    <script src="products-data.js"></script>
+    <script src="cart.js"></script>
+    <script src="favourites.js"></script>
+    <script src="notifications.js"></script>
+    <script src="animation.js" defer></script>
+    <script src="shop.js"></script>
+
+</body>
+
+</html>

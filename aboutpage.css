@@ -1,0 +1,825 @@
+/* ===== Reset & Variables ===== */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+@font-face {
+  /* This is the name you will use to call the font */
+  font-family: 'NikeFutura';
+
+  /* This is the path to your font file.
+     NOTE: Use forward slashes (/) for web paths! */
+  src: url('fonts/nike_futura_cn-xb.ttf') format('truetype');
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #1c1c1c;
+  color: #1c1c1c;
+  /* Global Fluid Font Size (from shop.css) */
+  font-size: clamp(0.875rem, 0.8rem + 0.5vw, 1.0625rem);
+}
+
+
+
+/* =================================== */
+/* 1. HEADER & NAVBAR (from shop.css)  */
+/* =================================== */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: #1c1c1c;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  z-index: 1000;
+  padding: 0;
+}
+
+header.scrolled {
+  box-shadow: 0 4px 20px rgba(237, 237, 237, 0.15);
+  transition: all 0.25s ease;
+}
+
+.navbar {
+  box-shadow: var(--shadow);
+  padding: 15px 0;
+  color: #d8d8d8;
+}
+
+.navbar-brand img {
+  margin: 0;
+  padding-bottom: 15px;
+  height: 3.5rem;
+}
+
+.nav-link {
+  color: #cfcfcf;
+  /* ✅ FIXED: Set to light gray for dark background */
+  font-weight: 500;
+  margin: 0 10px;
+  transition: all 0.3s;
+}
+
+.nav-link.active,
+.nav-link:focus,
+.nav-link:hover {
+  color: #f9c300 !important;
+  /* Example: gold on hover/active */
+}
+
+.navbar-toggler {
+  border-color: #cfcfcf;
+}
+
+/* ✅ MODIFICATION: Replaced .bi-list with .fa-bars and set color */
+.navbar-toggler .fa-bars {
+  color: #cfcfcf;
+  /* This is the color you wanted */
+  font-size: 1.5rem;
+}
+
+
+
+.btn-login {
+  background-color: #f9c300;
+  color: #1c1c1c;
+  border-radius: 100px;
+  padding: 8px 20px;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+
+.btn-login:hover {
+  background-color: #f5b400;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* === UPDATED SEARCH BAR STYLES === */
+.search-form {
+  position: relative;
+  margin-right: 15px;
+  color: #cfcfcf;
+}
+
+.search-form input {
+  border-radius: 30px;
+  padding-left: 20px;
+  border: 1px solid #cfcfcf;
+  background-color: #333; /* Darker input */
+  color: #fff;
+}
+
+.search-form input::placeholder {
+  color: #cfcfcf;
+  opacity: 1; /* Firefox fix */
+}
+
+.search-form input::-ms-input-placeholder { /* IE/Edge */
+  color: #cfcfcf;
+}
+
+.search-form button {
+  position: absolute;
+  right: 6px; /* Added 1px padding from edge */
+  top: 50%; /* Set to 50% */
+  transform: translateY(-50%); /* Add transform for vertical centering */
+  background: #f9c300;
+  border: none;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  color: #1c1c1c;
+  /* Add display flex to center icon inside button */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+/* === END UPDATED SEARCH BAR STYLES === */
+
+.cart-btn {
+  background: none;
+  border: none;
+  position: relative;
+}
+
+.cart-btn:hover {
+  color: #f9c300;
+}
+
+.span .cart-count,
+.cart-count {
+  position: absolute;
+  top: -9px;
+  right: -12px;
+  background-color: red;
+  color: rgb(255, 255, 255);
+  border-radius: 50%;
+  width: 17px;
+  height: 18px;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+.cart-btn .fa-shopping-cart,
+.cart-btn .fa-heart {
+  font-size: 1rem;
+  color: #cfcfcf;
+}
+
+
+/* =================================== */
+/* 2. CART SIDEBAR (from shop.css)     */
+/* =================================== */
+.cart-sidebar {
+  position: fixed;
+  right: -420px;
+  top: 0;
+  width: 420px;
+  height: 100vh;
+  background: #fff;
+  box-shadow: -16px 0 40px rgba(0, 0, 0, 0.12);
+  transition: right .28s ease;
+  z-index: 9998;
+  display: flex;
+  flex-direction: column;
+}
+
+.cart-sidebar.open {
+  right: 0;
+}
+
+.cart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px;
+  border-bottom: 1px solid #eee;
+}
+
+.cart-items {
+  padding: 16px;
+  overflow: auto;
+  flex: 1;
+}
+
+.cart-footer {
+  padding: 16px;
+  border-top: 1px solid #eee;
+}
+
+.cart-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+  align-items: flex-start;
+}
+
+.cart-thumb {
+  width: 78px;
+  height: 78px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.cart-info {
+  flex: 1;
+}
+
+.cart-title {
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.cart-price {
+  font-size: 0.95rem;
+  color: #f90000;
+  margin-bottom: 6px;
+}
+
+.cart-controls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.cart-controls button {
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: #f2f2f2;
+  border: 0;
+  cursor: pointer;
+}
+
+.qty-input {
+  width: 56px;
+  padding: 6px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  text-align: center;
+}
+
+.checkout-btn {
+  background: #f5b400;
+  color: #fff;
+  padding: 12px;
+  border-radius: 10px;
+  border: 0;
+  width: 100%;
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+
+.clear-cart {
+  background: transparent;
+  border: 1px solid #ccc;
+  padding: 10px;
+  border-radius: 8px;
+  width: 100%;
+}
+
+.close-cart {
+  background: transparent;
+  border: 0;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* NOTIFICATION (from shop.css) */
+.cart-notification {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background-color: #111;
+  color: #fff;
+  font-weight: 500;
+  padding: 12px 20px;
+  border-radius: 50px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(20px);
+  transition: all 0.3s ease-in-out;
+  z-index: 9999;
+}
+
+.cart-notification.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.cart-notification i {
+  color: rgb(25, 204, 25);
+}
+
+/* This creates space for the fixed header */
+.space-content {
+  margin-top: 100px;
+  /* Adjust as needed */
+  margin-bottom: 5vh;
+}
+
+
+/* =================================== */
+/* 3. ABOUT PAGE CONTENT STYLES        */
+/* =================================== */
+.containers {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 20px;
+  background-color: #ffffff;
+  border: 2px solid #f9c300;
+  border-radius: 10px;
+  border-style: dashed;
+  margin-bottom: 5rem;
+}
+
+
+/* TYPING ANIMATION */
+
+.welcome-banner {
+  color: #eeeeee;
+  margin-left: 40px;
+  font-family: 'NikeFutura', sans-serif;
+  white-space: nowrap;
+  letter-spacing: 3.7px;
+  font-weight: 500;
+  text-transform: none;
+  display: block;
+  white-space: nowrap;
+}
+
+.typing-text {
+  font-size: clamp(3rem, 10vw, 10rem);
+  font-weight: 600;
+  min-width: 280px;
+  margin: 0;
+  padding: 0;
+}
+
+.typing-text span {
+  position: relative;
+}
+
+.typing-text span::before {
+  content: "PEOPLE";
+  color: #FFD700;
+  animation: words 20s infinite;
+}
+
+.typing-text span::after {
+  content: "";
+  position: absolute;
+  width: calc(100% + 8px);
+  height: 100%;
+  border-left: 3px solid black;
+  right: -8;
+  animation: cursor 0.9s infinite;
+}
+
+@keyframes cursor {
+  to {
+    border-left: 3px solid #FFD700;
+  }
+
+  /* Sa empty cursor animation*/
+}
+
+@keyframes words {
+
+  0%,
+  20% {
+    content: "PEOPLE";
+  }
+
+  21%,
+  40% {
+    content: "ATHLETES";
+  }
+
+  41%,
+  60% {
+    content: "HUMANKIND";
+  }
+
+  61%,
+  80% {
+    content: "PLAYERS";
+  }
+
+  81%,
+  100% {
+    content: "GAME";
+  }
+}
+
+
+
+.about-header {
+  text-align: center;
+  margin-top: 15rem;
+}
+
+.about-header h1 {
+  font-size: clamp(2rem, 1.5rem + 3vw, 2.5rem);
+  /* Responsive Font */
+  color: #f9c300;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+/* =================================== */
+/* 6. MISSION VISION      */
+/* =================================== */
+
+.feature-section {
+  padding: 40px 0;
+  overflow: hidden;
+}
+
+.feature-text-box {
+  padding: 3rem 4rem;
+}
+
+.feature-text-content {
+  max-width: 550px;
+  margin: 0 auto;
+  /* Center the block in its column */
+}
+
+.feature-text-content h2 {
+  color: #f9c300;
+  font-family: 'NikeFutura', sans-serif;
+  font-size: clamp(2.5rem, 6vw, 3.5rem);
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  letter-spacing: 2px;
+}
+
+.feature-text-content p {
+  color: #cfcfcf;
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.1rem;
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+}
+
+.feature-text-content .btn-outline-light {
+  border-color: #f9c300;
+  color: #f9c300;
+  font-weight: 600;
+  font-family: 'Poppins', sans-serif;
+  padding: 12px 28px;
+  border-radius: 50px;
+  border-width: 2px;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.feature-text-content .btn-outline-light:hover {
+  background-color: #f9c300;
+  color: #1c1c1c;
+  /* Dark text on hover */
+  transform: translateY(-3px);
+  box-shadow: 0 4px 10px rgba(249, 195, 0, 0.3);
+}
+
+
+@media (max-width: 991.98px) {
+  .feature-text-box {
+    padding: 3rem 1.5rem;
+    text-align: center;
+  }
+
+  .feature-text-content {
+    max-width: 100%;
+  }
+}
+
+.containers p::first-letter {
+  text-transform: capitalize;
+  font-size: 1.8rem;
+  font-weight: 200;
+  font-family: 'Times New Roman', Times, serif;
+}
+
+.ascend-definition {
+  background-color: #1c1c1c;
+  padding: 30px 70px;
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(219, 219, 219, 0.1);
+  max-width: 1000px;
+  margin: 80px auto;
+  font-family: 'Poppins', sans-serif;
+}
+
+
+.ascend-definition dt {
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: #f9c300;
+  margin-top: 20px;
+  position: relative;
+}
+
+.ascend-definition dd {
+  margin-left: 0;
+  font-size: 1rem;
+  color: #cfcfcf;
+  margin-top: 8px;
+  line-height: 1.6;
+  border-left: 3px solid #f9c300;
+  padding-left: 15px;
+  transition: all 0.3s ease;
+}
+
+.ascend-definition dd:hover {
+  background-color: #fff7d122;
+  border-left: 3px solid #f9c300;
+}
+
+#ascend-logo {
+  font-size: clamp(3rem, 1rem + 10vw, 5rem);
+  /* Responsive Font */
+  font-weight: bold;
+  color: #e6e6e6;
+  transition: color 0.3s ease;
+  text-align: center;
+  margin: 0;
+}
+
+.color-button {
+  margin: 0;
+  padding: 10px 20px;
+  font-size: 16px;
+  cursor: pointer;
+  border: none;
+  border-radius: 5px;
+}
+
+.ascend-logo-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 5rem;
+}
+
+.ascend-logo-controls .btn {
+  transition: all 0.3s ease;
+}
+
+.ascend-logo-controls .btn.gold:hover {
+  background-color: #f9c300; 
+  border-color: #f9c300;
+  color: #1c1c1c;         
+}
+
+.ascend-logo-controls .btn.white:hover {
+  background-color: #ffffff; 
+  border-color: #ffffff;
+  color: #1c1c1c;
+}
+
+.ascend-logo-controls .btn.blue:hover {
+  background-color: #0d6efd; 
+  border-color: #0d6efd;
+  color: #ffffff;
+}
+
+
+
+/* =================================== */
+/* 4. FOOTER (from shop.css)           */
+/* =================================== */
+footer {
+  margin-top: auto;
+  background-color: #1c1c1c;
+  padding: 40px 10%;
+  border-radius: 30px 30px 0 0;
+  /* UPDATED: Replaced undefined var with a visible shadow for dark bg */
+  box-shadow: 0 -4px 12px -2px rgba(207, 207, 207, 0.15);
+  /* Subtle #cfcfcf glow on top */
+  color: #d8d8d8;
+}
+
+
+.footer-col {
+  /* width: 25%; <- Handled by Bootstrap col-* */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+.footer-col h4 {
+  position: relative;
+  margin-bottom: 18px;
+  margin-top: 0;
+  font-size: 22px;
+  font-weight: 500;
+  color: #f9c300;
+  text-transform: capitalize;
+}
+
+.footer-col h4::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -10px;
+  height: 2px;
+  width: 40px;
+  background-color: #ffffff;
+}
+
+.footer-col ul {
+  padding-left: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.footer-col li {
+  margin-bottom: 8px;
+}
+
+.footer-col li a {
+  font-size: 16px;
+  text-transform: capitalize;
+  text-decoration: none;
+  color: #ffffff;
+  display: block;
+  transition: all 0.3s ease;
+}
+
+.footer-col li a:hover {
+  color: #f9c300;
+  padding-left: 8px;
+}
+
+.footer-logo img {
+  width: 200px;
+  height: auto;
+  display: block;
+  margin-left: auto;
+}
+
+.copyright {
+  width: 100%;
+  color: #f9c300;
+  margin-top: 20px;
+  /* text-align: center; <- REMOVED THIS LINE TO MATCH shop.css */
+}
+
+/* SCROLL-UP */
+#scrollTopBtn {
+  /* Positioning */
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  background-color: #f9c300;
+  color: #ffffff;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease-in-out;
+}
+
+#scrollTopBtn:hover {
+  background-color: #e0b000;
+  /* Darker hover color */
+}
+
+#scrollTopBtn svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.opacity-0 {
+  opacity: 0;
+}
+
+.invisible {
+  visibility: hidden;
+}
+
+.opacity-100 {
+  opacity: 1;
+}
+
+.visible {
+  visibility: visible;
+}
+
+/* =================================== */
+/* 5. RESPONSIVE MEDIA QUERIES         */
+/* =================================== */
+
+@media (max-width: 991.98px) {
+  /* --- Make logo smaller in footer on tablets --- */
+  /* .footer-logo img { ... } <- This rule was not in shop.css, removing it. */
+}
+
+@media (max-width: 768px) {
+
+  /* --- Cart Sidebar (Responsive) --- */
+  .cart-sidebar {
+    width: 100%;
+    right: -100%;
+  }
+
+  /* --- About Page Content (Responsive) --- */
+  .containers {
+    margin: 20px auto;
+    padding: 15px;
+    margin-bottom: 3rem;
+    width: 90%;
+    /* Add width */
+  }
+
+  .ascend-definition {
+    padding: 30px 20px;
+    /* Reduce padding */
+    margin: 40px auto;
+    width: 90%;
+    /* Add width */
+  }
+
+  .ascend-definition dd {
+    padding-left: 10px;
+  }
+
+  .progress-container {
+    width: 90%;
+    /* Make progress bar wider */
+  }
+}
+
+@media(max-width: 740px) {
+
+  /* --- Footer (Responsive) --- */
+  .footer-col {
+    width: 50%;
+    margin-bottom: 30px;
+    text-align: left;
+    /* UPDATED from center */
+    /* align-items: center; <- This was not in shop.css */
+  }
+
+  .footer-col h4::before {
+    /* Re-adding the original h4::before from shop.css for this breakpoint */
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -10px;
+    height: 2px;
+    width: 40px;
+    background-color: #ffffff;
+    /* Centering rules removed */
+  }
+
+  .footer-col ul {
+    text-align: left;
+    /* This is fine, ensures list text is left */
+  }
+}
+
+@media(max-width: 555px) {
+
+  /* --- Footer (Responsive) --- */
+  .footer-col {
+    width: 100%;
+    /* align-items: center; <- This was not in shop.css */
+  }
+}
+
+/* =================================== */
+/* 6. ✅ NEW RULE FOR ICON HOVER         */
+/* =================================== */
+/* This rule is more specific and will override the default icon color on hover */
+.cart-btn:hover .fa-shopping-cart,
+.cart-btn:hover .fa-heart {
+  color: #f9c300;
+  /* This makes the icons turn gold on hover */
+}

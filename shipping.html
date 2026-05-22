@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shipping | ASCEND</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  
+  <!-- AOS Animation Library -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css">
+
+  <link rel="stylesheet" href="shipping.css">
+
+</head>
+
+<body>
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+      <div class="container">
+        <a class="navbar-brand" href="home.html">
+          <img src="images/ascend logo.png" alt="Ascend Logo" height="30" class="d-inline-block align-text-top">
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+          <!-- Use Font Awesome icon, matching aboutpage.html -->
+          <i class="fas fa-bars"></i>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav me-auto">
+            <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+            <li class="nav-item"><a class="nav-link" href="aboutpage.html">About</a></li>
+            <li class="nav-item"><a class="nav-link active" href="shipping.html">Shipping</a></li>
+          </ul>
+
+          <div class="d-flex align-items-center">
+            <form class="search-form d-none d-md-flex" onsubmit="return false;">
+              <input id="site-search" type="text" class="form-control" placeholder="Search products...">
+              <button id="clear-search" type="button"><i class="fas fa-times"></i></button>
+            </form>
+
+            <a href="index.html" class="btn btn-login me-3">SIGN OUT</a>
+
+            <button id="fav-btn" class="cart-btn me-3" aria-label="Open favourites">
+              <i class="fas fa-heart"></i>
+              <span id="fav-count" class="cart-count">0</span>
+            </button>
+
+            <button id="cart-btn" class="cart-btn" aria-label="Open cart">
+              <i class="fas fa-shopping-cart"></i>
+              <span id="cart-count" class="cart-count">0</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <aside id="cart-sidebar" class="cart-sidebar" aria-hidden="true">
+    <div class="cart-header">
+      <h3>Your Cart</h3>
+      <button id="close-cart" class="btn btn-light btn-lg p-0 ms-2" style="width:48px; height:48px; border-radius:50%;"
+        aria-label="Close cart">
+        <i class="fas fa-times fa-2x"></i>
+      </button>
+    </div>
+    <div id="cart-items" class="cart-items"></div>
+    <div class="cart-footer">
+      <div class="cart-summary">
+        <div>Subtotal</div>
+        <div id="cart-subtotal">₱ 0.00</div>
+      </div>
+      <button onclick="goToCheckout()" id="checkout-btn" class="checkout-btn">Checkout</button>
+      <button id="clear-cart" class="clear-cart">Clear Cart</button>
+    </div>
+  </aside>
+
+  <aside id="fav-sidebar" class="cart-sidebar" aria-hidden="true">
+    <div class="cart-header">
+      <h3>Your Favourites</h3>
+      <button id="close-fav" class="btn btn-light btn-lg p-0 ms-2"
+        style="width:48px; height:48px; border-radius:50%;" aria-label="Close favourites">
+        <i class="fas fa-times fa-2x"></i>
+      </button>
+    </div>
+    <div id="fav-items" class="cart-items">
+    </div>
+    <div class="cart-footer">
+      <button id="clear-fav" class="clear-cart">Clear Favourites</button>
+    </div>
+  </aside>
+
+  <div id="cart-notification" class="cart-notification">✅ Added to cart!</div>
+  <div id="fav-notification" class="cart-notification" style="top: 80px;">❤️ Added to favourites!</div>
+
+  <!-- Space for fixed header -->
+  <div class="space-content"></div>
+
+  <!-- Main Title -->
+  <section class="container-fluid" data-aos="fade-down">
+    <div class="row">
+      <div class="col-12">
+        <h1 class="main-title text-center">SHIPPING INFORMATION</h1>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="container">
+    <div class="shipping-content">
+
+      <section class="shipping-section" data-aos="fade-up" data-aos-delay="100">
+        <h2>WHERE DO YOU DELIVER TO?</h2>
+        <p>We deliver throughout the Philippines, Monday-Saturdays, excluding Philippine Public holidays.</p>
+      </section>
+
+      <section class="shipping-section" data-aos="fade-up" data-aos-delay="150">
+        <h2>WHAT'S THE COST?</h2>
+        <p>Delivery information:</p>
+        <div class="table-responsive">
+          <table class="table table-dark table-bordered align-middle">
+            <thead class="table-light">
+              <tr>
+                <th class="text-dark">Shipping Methods</th>
+                <th class="text-dark">Delivery Time (Working Days)</th>
+                <th class="text-dark">Shipping Charge</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Standard Delivery</td>
+                <td>
+                  NCR: 2-4 working days<br>
+                  Luzon: 3-5 working days<br>
+                  Visayas and Mindanao: 5-9 working days
+                </td>
+                <td>₱120 above</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="mt-3">Delivery days are Mondays to Saturdays, 08:00 to 17:00, excluding public holidays in the Philippines.</p>
+        <p>Please expect slight delays in delivery during sales and promotional periods.</p>
+      </section>
+
+      <section class="shipping-section" data-aos="fade-up" data-aos-delay="200">
+        <h2>COURIER INFORMATION</h2>
+        <p>Our goal is to deliver within the above mentioned times. However, delivery dates are not guaranteed as shipments are handled by third parties and are subject to local public holidays.</p>
+        <p>All deliveries are made through Ninja Van, and you can track the status of your delivery through their website (Track Shipment) with the shipment tracking number that can be found in your shipment confirmation email. For further information, contact our Customer Service.</p>
+        <p>In exceptional circumstances, please note that you may receive your order in multiple shipments and on different dates.</p>
+        <p>In the event of any signs of severely damaged packaging (eg. torn, with holes etc), please reject shipment(s) from the courier company.</p>
+      </section>
+
+      <section class="shipping-section" data-aos="fade-up" data-aos-delay="250">
+        <h2>BILLING, CREDIT CARD AND ADDRESS DETAILS</h2>
+        <p>To ensure an on-time delivery, please enter your billing address and phone number exactly as it appears on your credit card statement. Please also ensure delivery address is entered correctly.</p>
+        <p>Failure to enter the correct billing address and phone number on file with your bank and incorrect delivery address will result in delays to your order. We are not responsible for shipping delays due to incorrect information. Please note that we only do local fulfillment and we are unable to accept foreign addresses as shipping and/or billing addresses.</p>
+        <p>Any temporary authorisations placed on your card when placing an order should drop off in approximately 7 working days or more, depending on your issuing bank.</p>
+      </section>
+
+      <section class="shipping-section" data-aos="fade-up" data-aos-delay="300">
+        <h2>CANCELLING AND MODIFYING ORDERS</h2>
+        <p>Our goal is to get your order shipped as soon as possible. As a result, orders cannot be cancelled or modified once they are placed.</p>
+      </section>
+
+    </div>
+  </main>
+
+
+  <footer>
+    <div class="row">
+      <div class="col-lg-3 col-md-6 mb-4 footer-col">
+        <h4>Service</h4>
+        <ul>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="shipping.html">Shipping</a></li>
+          <li><a href="returns.html">Returns Policy</a></li>
+          <li><a href="faq.html">FAQ Policy</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3 col-md-6 mb-4 footer-col">
+        <h4>Sizing Guides</h4>
+        <ul>
+          <li><a href="shoesize.html">Size & Fit Guide</a></li>
+          <li><a href="shoesize.html">How to Measure Your Shoe Size</a></li>
+          <li><a href="pronation.html">Pronation Guide</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3 col-md-6 mb-4 footer-col">
+        <h4>About</h4>
+        <ul>
+          <li><a href="aboutpage.html">About ASCEND</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3 col-md-6 mb-4 footer-col footer-logo">
+        <a href="#"><img src="images/ascend logo.png" alt="Ascend Logo"></a>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-12">
+        <div class="copyright">
+          <a href="https://www.asics.com/ph/en-ph/" target="_blank" style="color: inherit; text-decoration: none;">
+            &copy; All rights reserved to the Official website of ASICS
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll-Up Button -->
+  <a href="#" id="scrollTopBtn" class="opacity-0 invisible" aria-label="Scroll to top">
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5" />
+    </svg>
+  </a>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <!-- AOS Init -->
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+  <script>
+    AOS.init();
+  </script>
+
+  <!-- Site Scripts -->
+  <script src="products-data.js"></script>
+  <script src="cart.js"></script>
+  <script src="favourites.js"></script>
+  <script src="notifications.js"></script>
+  <script src="animation.js" defer></script>
+  <script src="shop.js"></script>
+
+</body>
+
+</html>

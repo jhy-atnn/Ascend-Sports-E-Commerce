@@ -1,0 +1,1599 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+@font-face {
+  /* This is the name you will use to call the font */
+  font-family: 'NikeFutura';
+  src: url('fonts/nike_futura_cn-xb.ttf') format('truetype');
+}
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #ffffff;
+  color: #222;
+  /* ===== ✅ Global fluid font size to match shop.css ===== */
+  font-size: clamp(0.875rem, 0.8rem + 0.5vw, 1.0625rem);
+}
+
+/* ===================================================================
+   01. REUSABLE COMPONENTS & ANIMATIONS
+=================================================================== */
+
+/* ===== Generic Fade-in on Scroll ===== */
+.fade-in-section {
+  opacity: 0;
+  transform: translateY(30px);
+  /* Start 30px down */
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  will-change: opacity, transform;
+  /* Helps browser optimize */
+}
+
+.fade-in-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  /* Move to original position */
+}
+
+/* ===== Generic Animate-on-Scroll (Used by About Us) ===== */
+.animate-on-scroll {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.animate-on-scroll.animate-image-block {
+  transform: none;
+  /* Remove the translateY(30px) */
+  opacity: 1;
+  /* Make the container visible so children can animate */
+}
+
+.is-visible .animate-on-scroll {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.is-visible .animate-on-scroll .yellow-bg {
+  transform: translateY(-50%) translateX(0%);
+  /* End at final position */
+  opacity: 1;
+}
+
+.is-visible .animate-on-scroll .hero-shoe-img,
+.is-visible .animate-on-scroll .social-handle {
+  opacity: 1;
+}
+
+.animate-delay {
+  transition-delay: 0.2s;
+}
+
+/* ===== Animation Keyframes ===== */
+/* Defines the "float up" animation for the Intro section */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+    /* Start 20px down */
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    /* End at original position */
+  }
+}
+
+/* Defines the "slide in" animation for the Intro box */
+@keyframes slideInFromRight {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+    /* Start 100% of its own width to the right (off-screen) */
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+    /* End at original position */
+  }
+}
+
+/* --- 1.4 Notifications (Copied from shop.css) --- */
+/* This style targets ANY element with the class ".cart-notification" */
+.cart-notification {
+  position: fixed;
+  bottom: 30px;
+  /* Positioned at the bottom */
+  right: 30px;
+  /* Positioned at the right */
+  background: #1a1a1a;
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  z-index: 10000;
+
+  /* Start hidden and slightly down */
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity .25s ease, transform .25s ease;
+
+  /* Ensures it's not clickable when hidden */
+  pointer-events: none;
+}
+
+/* This class will be added by JavaScript to show the notification */
+.cart-notification.show {
+  opacity: 1;
+  transform: translateY(0);
+  /* Moves to its final position */
+  pointer-events: auto;
+}
+
+/* ===================================================================
+   02. HEADER & NAVBAR (✅ SYNCED WITH SHOP.CSS)
+=================================================================== */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  z-index: 1000;
+  padding: 0;
+}
+
+header.scrolled {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  transition: all 0.25s ease;
+}
+
+.navbar {
+  background-color: var(--white);
+  box-shadow: var(--shadow);
+  padding: 15px 0;
+}
+
+.navbar-brand img {
+  margin: 0;
+  padding-bottom: 15px;
+  height: 3.5rem;
+}
+
+.nav-link {
+  color: #1c1c1c;
+  font-weight: 500;
+  margin: 0 10px;
+  transition: all 0.3s;
+}
+
+.nav-link.active,
+.nav-link:focus,
+.nav-link:hover {
+  color: #f9c300 !important;
+}
+
+.btn-login {
+  background-color: #f9c300;
+  color: #121212;
+  border-radius: 100px;
+  padding: 8px 20px;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+
+.btn-login:hover {
+  background-color: #f5b400;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.search-form {
+  position: relative;
+  margin-right: 15px;
+}
+
+.search-form input {
+  border-radius: 30px;
+  padding-left: 20px;
+  border: 1px solid #e0e0e0;
+}
+
+/* ===== ✅ MODIFICATION: Synced with shop.css ===== */
+.search-form button {
+  position: absolute;
+  right: 5px;
+  top: 5px;
+  /* Was 8px, now 5px */
+  background: var(--primary-gold);
+  /* Added */
+  border: none;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  color: var(--dark-text);
+  /* Added */
+}
+
+.cart-btn {
+  background: none;
+  border: none;
+  position: relative;
+}
+
+.cart-btn,
+.cart-btn:focus {
+  background: none;
+  box-shadow: none;
+  outline: none;
+  border: none;
+  position: relative;
+}
+
+.cart-btn:hover {
+  color: #f9c300;
+}
+
+.cart-btn .fa-shopping-cart,
+.cart-btn .fa-heart {
+  font-size: 1rem;
+}
+
+.span .cart-count,
+.cart-count {
+  position: absolute;
+  top: -9px;
+  right: -12px;
+  background-color: red;
+  color: rgb(255, 255, 255);
+  border-radius: 50%;
+  width: 17px;
+  height: 18px;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+/* ===================================================================
+   03. CART SIDEBAR (✅ ALREADY SYNCED)
+=================================================================== */
+.cart-sidebar {
+  position: fixed;
+  right: -420px;
+  top: 0;
+  width: 420px;
+  height: 100vh;
+  background: #fff;
+  box-shadow: -16px 0 40px rgba(0, 0, 0, 0.12);
+  transition: right .28s ease;
+  z-index: 9998;
+  display: flex;
+  flex-direction: column;
+}
+
+.cart-sidebar.open {
+  right: 0;
+}
+
+.cart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px;
+  border-bottom: 1px solid #eee;
+}
+
+.cart-items {
+  padding: 16px;
+  overflow: auto;
+  flex: 1;
+}
+
+.cart-footer {
+  padding: 16px;
+  border-top: 1px solid #eee;
+}
+
+.cart-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+  align-items: flex-start;
+}
+
+.cart-thumb {
+  width: 78px;
+  height: 78px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.cart-info {
+  flex: 1;
+}
+
+.cart-title {
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.cart-price {
+  font-size: 0.95rem;
+  color: #f90000;
+  margin-bottom: 6px;
+}
+
+.cart-controls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.cart-controls button {
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: #f2f2f2;
+  border: 0;
+  cursor: pointer;
+}
+
+.qty-input {
+  width: 56px;
+  padding: 6px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  text-align: center;
+}
+
+.checkout-btn {
+  background: #f5b400;
+  color: #fff;
+  padding: 12px;
+  border-radius: 10px;
+  border: 0;
+  width: 100%;
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+
+.clear-cart {
+  background: transparent;
+  border: 1px solid #ccc;
+  padding: 10px;
+  border-radius: 8px;
+  width: 100%;
+}
+
+.close-cart {
+  background: transparent;
+  border: 0;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* ===================================================================
+   04. INTRO (HERO) SECTION (HOME.CSS ONLY)
+=================================================================== */
+.intro {
+  position: relative;
+  display: flex;
+  align-items: center;
+  /* Vertically center content */
+  padding: 60px 0;
+  /* Use container padding instead of side padding */
+  background: #fff;
+  overflow: hidden;
+  margin: 10rem 0 5rem 0;
+  min-height: 70vh;
+  /* Give it some height */
+}
+
+.yellow-box {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 50%;
+  height: 100%;
+  background: #fff6cc;
+  border-top-left-radius: 400px;
+  border-bottom-left-radius: 400px;
+  z-index: 1;
+  opacity: 0;
+  /* Start invisible */
+  animation: slideInFromRight 0.8s ease-out forwards;
+  animation-delay: 0.1s;
+  /* Match the first text animation delay */
+  /* === END OF ADDITIONS === */
+}
+
+.intro-text,
+.intro-image {
+  position: relative;
+  z-index: 1;
+}
+
+.intro-text span {
+  color: #f9c300;
+}
+
+.intro-text h3 {
+  font-weight: 400;
+  color: #333;
+  font-size: 1.5rem;
+}
+
+.intro-text h1 {
+  font-weight: 700;
+  color: #f9c300;
+  text-shadow: 2px 2px 0 #ffeb92;
+  margin-bottom: 10px;
+}
+
+.intro-text h2 {
+  font-weight: 700;
+}
+
+.intro-text p {
+  font-size: 1rem;
+  margin-bottom: 30px;
+}
+
+.intro-text .btn:hover {
+  background: #ffb700;
+}
+
+.intro-image {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.intro-image img {
+  width: 600px;
+  max-width: 100%;
+}
+
+/* --- Animation Styles for Intro --- */
+/* NOTE: These are overridden by .fade-in-section, but kept for reference */
+/*
+.intro-text h3,
+.intro-text h1,
+.intro-text h2,
+.intro-text p,
+.intro-text .btn,
+.intro-image {
+  opacity: 0; 
+  animation: fadeInUp 0.7s ease-out forwards; 
+}
+*/
+
+/* Staggered delays for the "float up" effect */
+/*
+.intro-text h3 {
+  animation-delay: 0.1s;
+}
+
+.intro-text h1 {
+  animation-delay: 0.3s;
+}
+
+.intro-text h2 {
+  animation-delay: 0.5s;
+}
+
+.intro-text p {
+  animation-delay: 0.7s;
+}
+
+.intro-text .btn {
+  animation-delay: 0.9s;
+}
+
+.intro-image {
+  animation-delay: 0.4s;
+}
+*/
+
+/* ===================================================================
+   05. NEW ARRIVALS & PRODUCT SLIDER (HOME.CSS ONLY)
+=================================================================== */
+.new-arrivals {
+  padding: 50px 0;
+  /* Use container for side padding */
+  background: #ffffff;
+  margin-top: 5rem;
+}
+
+.new-arrivals-header {
+  text-align: center;
+  margin-bottom: 5px;
+  color: #333;
+  font-family: 'Montserrat', sans-serif;
+  margin-top: 30px;
+}
+
+.product-section {
+  padding: 40px 0;
+  /* Use container for side padding */
+}
+
+.product-card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  position: relative;
+  height: 100%;
+  /* This makes all cards in a row equal height (matches h-100 class) */
+}
+
+.product-card img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+/* This rule was separate in the original file, combining here */
+.product-section .product-card img {
+  width: 100%;
+  /* Makes image fill the card width */
+  height: 180px;
+  /* Sets a fixed height */
+  object-fit: contain;
+  /* Crops image to fit the box */
+  border-radius: 10px;
+  /* Rounds the corners */
+}
+
+.badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #f9c300;
+  color: #fff;
+  font-size: 0.8rem;
+  padding: 5px 10px;
+  border-radius: 8px;
+}
+
+.color {
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.category {
+  color: #777;
+  font-size: 0.9rem;
+  margin: 4px 0;
+}
+
+.price {
+  font-weight: bold;
+  font-size: 1.1rem;
+  margin: 6px 0;
+}
+
+.stars {
+  color: #f9c300;
+  font-size: 1.2rem;
+}
+
+/* ===================================================================
+   06. FLOATING AUDIO PLAYER (HOME.CSS ONLY)
+=================================================================== */
+.floating-audio {
+  position: fixed;
+  bottom: 25px;
+  left: 25px;
+  z-index: 1001;
+  /* Higher than header */
+
+  /* Glass-like style (light/white) */
+  background: rgba(255, 255, 255, 0.2);
+  /* Faint white/clear tint */
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  /* Safari support */
+  border-radius: 50px;
+  /* Make it pill-shaped like the image */
+  padding: 8px 15px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  /* Slightly stronger border */
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+}
+
+.floating-audio:hover {
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.2);
+  transform: translateY(-2px);
+}
+
+.floating-audio audio {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  /* Adjust as needed */
+  height: 40px;
+  /* Match default player height */
+}
+
+/* ===================================================================
+   07. ABOUT US SECTION (HOME.CSS ONLY)
+=================================================================== */
+.about-us-section {
+  overflow: hidden;
+  /* Contains the animations */
+  background-color: #fffefe;
+  font-family: 'Montserrat', sans-serif;
+  margin-bottom: 5rem;
+  margin-top: 5rem;
+}
+
+.image-column-container {
+  position: relative;
+  min-height: 500px;
+  /* Give it height, esp. on mobile */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.yellow-bg {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 85%;
+  height: 80%;
+  background-color: #fff6cc;
+  /* Pale yellow from image */
+  z-index: 1;
+  transform: translateY(-50%) translateX(100%);
+  opacity: 0;
+  transition: transform 1s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.8s ease;
+}
+
+.hero-shoe-img {
+  position: relative;
+  z-index: 2;
+  /* Sits on top of the yellow box */
+  width: 110%;
+  /* Slightly larger to "float" */
+  max-width: 600px;
+
+  /* UPDATED: Animation: Start faded out */
+  opacity: 0;
+  transition: opacity 0.8s ease-out 0.4s;
+  /* Delay fade-in */
+
+}
+
+.social-handle {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  z-index: 3;
+  font-size: 0.9rem;
+  color: #555;
+  font-weight: 600;
+
+  /* UPDATED: Animation: Start faded out */
+  opacity: 0;
+  transition: opacity 0.8s ease-out 0.4s;
+  /* Delay fade-in */
+}
+
+.title-underline {
+  width: 60px;
+  height: 4px;
+  background-color: #000;
+  margin-top: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.btn-custom-yellow {
+  background-color: #fff6cc;
+  /* Brighter yellow for button */
+  color: #333;
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  transition: all 0.7s ease;
+}
+
+.btn-custom-yellow:hover {
+  background-color: #fde85a;
+  /* Slightly darker on hover */
+  transform: translateY(-3px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* ===================================================================
+   08. COMFORT IMAGE BANNER (HOME.CSS ONLY)
+=================================================================== */
+.comfort-img img {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 100px auto;
+  margin-bottom: 10rem;
+  margin-top: 10rem;
+}
+
+
+/* --- Main Promo Card (Left) --- */
+.promo-card {
+  background-color: #1c1c1c;
+  /* Dark background */
+  border: none;
+  border-radius: 0;
+  padding: 1.5rem;
+}
+
+.promo-card .card-title {
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+
+/* This is the white box */
+.promo-image-wrapper {
+  border: 2px solid white;
+  padding: 1rem;
+  display: flex;
+  /* Helps center the image */
+  align-items: center;
+  justify-content: center;
+  flex-grow: 1;
+  /* Makes it take up available space */
+}
+
+.promo-card .btn {
+  border-radius: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+}
+
+/* --- Product Cards (Right) --- */
+/* Re-using .product-card styles from section 05 */
+
+
+.ascend-sale {
+  color: rgb(156, 16, 16);
+}
+
+.product-card .card-subtitle {
+  font-size: 0.85rem;
+  color: #6c757d;
+  /* text-muted */
+}
+
+.product-card .card-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #212529;
+  /* text-dark */
+  margin-top: 0.5rem;
+}
+
+/* .product-card .price is already defined */
+
+/* --- Custom Stock Bar --- */
+.stock-progress {
+  height: 6px;
+  width: 60%;
+  margin: 0.5rem auto 0;
+  /* Center it */
+  border-radius: 5px;
+  background-color: #e9ecef;
+  /* Light grey bar */
+}
+
+.stock-progress .progress-bar {
+  background-color: #f9c300;
+  /* Red/pink color */
+}
+
+/* ===================================================================
+   10. SURVEY WRAPPER (HOME.CSS ONLY)
+=================================================================== */
+.survey-wrapper {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  margin-top: 10rem;
+  margin-bottom: 10rem;
+}
+
+.video-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.video-container video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(70%) blur(3px);
+}
+
+.survey-wrapper .content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* --- Survey Card (Glassmorphism) --- */
+.survey-card {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 0.25);
+  border-radius: 25px;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+  padding: 2.5rem;
+  transition: all 0.3s ease;
+}
+
+.survey-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+}
+
+/* --- Survey Text & Colors --- */
+.gold-text {
+  color: #f9c300;
+  font-weight: 600;
+}
+
+.white-text {
+  color: #fdfdfd;
+}
+
+legend {
+  font-weight: 600;
+  color: #f9c300;
+  margin-bottom: 0.5rem;
+}
+
+/* --- Survey Form Elements --- */
+fieldset {
+  border: none;
+  margin-bottom: 1.5rem;
+}
+
+.form-control,
+.form-select {
+  background: rgba(255, 255, 255, 0.15);
+  border: none;
+  color: #fff;
+  padding: 10px 20px;
+  transition: background 0.3s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+  background: rgba(255, 255, 255, 0.25);
+  box-shadow: none;
+  color: #fff;
+}
+
+.form-check-label {
+  color: #fff;
+}
+
+/* --- Color Picker Row --- */
+.color-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.shoe-preview {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 18px;
+}
+
+#shoe-svg {
+  width: 240px;
+  height: auto;
+  transition: transform .28s ease, filter .28s ease;
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.15));
+}
+
+#shoe-svg:hover {
+  transform: scale(1.05);
+  filter: drop-shadow(0 0 15px rgba(249, 195, 0, 0.6));
+}
+
+.form-control-color {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: none;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+/* --- Custom Checkbox Color --- */
+.form-check-input:checked {
+  background-color: #f9c300;
+  border-color: #f9c300;
+}
+
+.form-check-input:focus {
+  border-color: #f9c300;
+  box-shadow: 0 0 0 0.25rem rgba(249, 195, 0, 0.25);
+}
+
+/* --- Survey Buttons --- */
+.btn-dark {
+  border-radius: 30px;
+  background-color: #f9c300;
+  border: none;
+  color: #222;
+  font-weight: 600;
+  transition: 0.3s ease;
+  padding: 10px 30px;
+}
+
+.btn-dark:hover {
+  background-color: #f5b400;
+  transform: scale(1.05);
+}
+
+.btn-outline-light {
+  border-radius: 30px;
+  font-weight: 600;
+  transition: 0.3s ease;
+  padding: 10px 30px;
+}
+
+.btn-outline-light:hover {
+  background-color: #fff;
+  color: #222;
+  transform: scale(1.05);
+}
+
+/* ===================================================================
+   11. FOOTER (HOME.CSS ONLY)
+=================================================================== */
+footer {
+  margin-top: auto;
+  background-color: #1c1c1c;
+  padding: 40px 10%;
+  border-radius: 30px 30px 0 0;
+}
+
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+.footer-col h4 {
+  position: relative;
+  margin-bottom: 18px;
+  margin-top: 0;
+  font-size: 22px;
+  font-weight: 500;
+  color: #f9c300;
+  text-transform: capitalize;
+}
+
+.footer-col h4::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -10px;
+  height: 2px;
+  width: 40px;
+  background-color: #ffffff;
+}
+
+.footer-col ul {
+  padding-left: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.footer-col li {
+  margin-bottom: 8px;
+}
+
+.footer-col li a {
+  font-size: 16px;
+  text-transform: capitalize;
+  text-decoration: none;
+  color: #ffffff;
+  display: block;
+  transition: all 0.3s ease;
+}
+
+.footer-col li a:hover {
+  color: #f9c300;
+  padding-left: 8px;
+}
+
+.footer-logo img {
+  width: 200px;
+  height: auto;
+  display: block;
+  margin-left: auto;
+}
+
+.copyright {
+  width: 100%;
+  color: #f9c300;
+  margin-top: 20px;
+}
+
+
+
+/* SCROLL-UP */
+#scrollTopBtn {
+  /* Positioning */
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  background-color: #f9c300;
+  color: #ffffff;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease-in-out;
+}
+
+#scrollTopBtn:hover {
+  background-color: #e0b000;
+  /* Darker hover color */
+}
+
+#scrollTopBtn svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.opacity-0 {
+  opacity: 0;
+}
+
+.invisible {
+  visibility: hidden;
+}
+
+.opacity-100 {
+  opacity: 1;
+}
+
+.visible {
+  visibility: visible;
+}
+
+/* ===================================================================
+   12. NEW ZENITH SECTIONS (Inserted)
+=================================================================== */
+
+/* --- 12.0 New Load-in Animation (For Hero Content) --- */
+@keyframes fadeInOnLoad {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-on-load {
+  opacity: 0;
+  /* Start hidden */
+  animation: fadeInOnLoad 0.8s ease-out 0.3s forwards;
+  /* 0.8s duration, 0.3s delay, stays at end */
+}
+
+
+/* --- 12.1 New Button Styles (to avoid conflicts) --- */
+.btn-zenith-gold {
+  background-color: #f9c300;
+  color: #1c1c1c;
+  border: 2px solid #f9c300;
+  font-weight: 600;
+  padding: 10px 24px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+}
+
+.btn-zenith-gold:hover {
+  background-color: transparent;
+  color: #f9c300;
+  border: 2px solid #f9c300;
+}
+
+.btn-zenith-outline-light {
+  border-color: #cfcfcf;
+  color: #cfcfcf;
+  font-weight: 600;
+  padding: 10px 24px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+}
+
+.btn-zenith-outline-light:hover {
+  background-color: #cfcfcf;
+  color: #1c1c1c;
+}
+
+.btn-zenith-dark {
+  background-color: #1c1c1c;
+  color: #ffffff;
+  border: 2px solid #1c1c1c;
+  font-weight: 600;
+  padding: 8px 20px;
+  transition: all 0.3s ease;
+}
+
+.btn-zenith-dark:hover {
+  background-color: #333;
+  border-color: #333;
+  color: #ffffff;
+}
+
+
+/* --- 12.2 Hero Video Section --- */
+.zenith-hero-section {
+  position: relative;
+  /* Use 90vh, but account for existing navbar height */
+  height: calc(90vh - 100px);
+  min-height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  margin-top: 100px;
+  /* Push below fixed header - MATCHED to your .intro section */
+}
+
+.zenith-hero-video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  min-width: 100%;
+  min-height: 100%;
+  width: auto;
+  height: auto;
+  z-index: 0;
+  transform: translate(-50%, -50%);
+  object-fit: cover;
+}
+
+.zenith-hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(28, 28, 28, 0.6);
+  z-index: 1;
+}
+
+.zenith-hero-content {
+  position: relative;
+  z-index: 2;
+  color: white;
+}
+
+.zenith-hero-content h1 {
+  font-weight: 900;
+  text-transform: uppercase;
+  font-family: "Nikefutura", sans-serif;
+  letter-spacing: 3px;
+  font-size: clamp(3rem, 4.5vw, 4.5rem);
+
+}
+
+.zenith-hero-content p {
+  font-size: 1.25rem;
+  font-weight: 300;
+  margin-bottom: 2rem;
+}
+
+/* --- 12.3 Sale Banner --- */
+.zenith-sale-banner {
+  transform: skewY(-2deg);
+  position: relative;
+  z-index: 3;
+}
+
+.zenith-sale-banner .container {
+  transform: skewY(2deg);
+}
+
+.zenith-sale-banner h2 {
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.bg-ascend-gold {
+  background-color: #f9c300 !important;
+  color: #1c1c1c !important;
+}
+
+
+/* --- 12.3.5 NEW: Brand Carousel --- */
+/* Using "zenith-" prefix to avoid conflicts */
+.zenith-brand-carousel-section {
+  padding: 2rem 0;
+  background-color: transparent;
+  /* Transparent bg */
+  border-top: 1px solid #eee;
+  /* Light separator */
+  border-bottom: 1px solid #eee;
+  /* Light separator */
+}
+
+.zenith-brand-carousel-container {
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  position: relative;
+}
+
+.zenith-brand-carousel-container:before,
+.zenith-brand-carousel-container:after {
+  /* Fades at the edges for a seamless look */
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 100px;
+  z-index: 2;
+}
+
+.zenith-brand-carousel-container:before {
+  left: 0;
+  /* Adjusted fade to your site's white background */
+  background: linear-gradient(to right, #ffffff 0%, rgba(255, 255, 255, 0) 100%);
+}
+
+.zenith-brand-carousel-container:after {
+  right: 0;
+  /* Adjusted fade to your site's white background */
+  background: linear-gradient(to left, #ffffff 0%, rgba(255, 255, 255, 0) 100%);
+}
+
+.zenith-brand-carousel-track {
+  display: inline-block;
+  /* This animation is the key to the automatic scroll */
+  animation: zenith-scroll-loop 60s linear infinite;
+}
+
+.zenith-brand-item {
+  display: inline-block;
+  padding: 0 3rem;
+  /* Spacing between logos */
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1c1c1c;
+  opacity: 0.4;
+  /* "Gray in themed" - slightly more subtle */
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.zenith-brand-item:hover {
+  opacity: 1;
+  color: #f9c300;
+  /* Your site's gold color */
+  transform: scale(1.1);
+}
+
+/* CSS animation for the infinite loop */
+@keyframes zenith-scroll-loop {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+
+  /* Moves left by half the track width */
+}
+
+
+/* --- 12.4 Product Carousel (zenith-product-card) --- */
+/* This is a separate class to avoid conflict with your .product-card */
+.zenith-product-card {
+  background-color: #f8f9fa;
+  border: none;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.164);
+  transition: transform 0.3s ease;
+}
+
+.zenith-product-card:hover {
+  transform: translateY(-10px);
+}
+
+.zenith-product-card img {
+  background-color: #f5f5f5;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Customizing Carousel Controls */
+.zenith-carousel-control-prev-icon,
+.zenith-carousel-control-next-icon {
+  background-color: #1c1c1c;
+  border-radius: 50%;
+  padding: 20px;
+  background-size: 50%;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.zenith-carousel-control-prev-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23fff'%3e%3cpath d='M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0z'/%3e%3c/svg%3e");
+}
+
+.zenith-carousel-control-next-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23fff'%3e%3cpath d='M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+}
+
+
+/* --- 12.5 Promo Grid Section (zenith-promo-card) --- */
+/* This is a separate class to avoid conflict with your .promo-card */
+.zenith-promo-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 15px;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  height: 500px;
+  /* Give a consistent height */
+}
+
+.zenith-promo-card .zenith-promo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.zenith-promo-card:hover .zenith-promo-img {
+  transform: scale(1.1);
+  /* The requested hover effect */
+}
+
+.zenith-promo-card-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 2rem;
+  background: linear-gradient(to top, rgba(28, 28, 28, 0.8) 0%, rgba(28, 28, 28, 0) 100%);
+  color: white;
+  z-index: 2;
+}
+
+.zenith-promo-card-overlay h3 {
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.zenith-promo-card-overlay .zenith-btn-link-custom {
+  color: #f9c300;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.zenith-promo-card-overlay .zenith-btn-link-custom:hover {
+  letter-spacing: 0.5px;
+}
+
+
+/* --- 12.6 Promo Video Section --- */
+.zenith-video-promo-section {
+  background-color: #1c1c1c;
+  color: #cfcfcf;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.zenith-video-promo-section h2 {
+  font-weight: 700;
+  color: white;
+}
+
+.zenith-video-promo-section p {
+  font-size: 1.1rem;
+}
+
+/* ===================================================================
+   13. SCROLL PROGRESS BAR
+=================================================================== */
+#scroll-progress-container {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 8px;
+  /* You can adjust this height */
+  background-color: #eee;
+  /* Light grey background for the track */
+  z-index: 10001;
+  /* Make sure it's on top of everything */
+}
+
+#scroll-progress-bar {
+  height: 100%;
+  width: 0%;
+  /* Starts at 0 */
+  background-color: #f9c300;
+  /* Your site's gold color */
+  transition: width 0.1s linear;
+  /* Smooth transition */
+}
+
+
+/* ===================================================================
+   99. RESPONSIVE MEDIA QUERIES (HOME.CSS ONLY)
+=================================================================== */
+
+
+@media (max-width: 844px) {
+
+  /* Survey */
+  .survey-card {
+    padding: 1.5rem;
+  }
+
+  .cart-sidebar {
+    width: 100%;
+    right: -100%;
+  }
+
+  .color-section {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .form-control-color {
+    width: 40px;
+    height: 40px;
+  }
+
+  #shoe-svg {
+    width: 180px;
+  }
+
+  /* Audio Player */
+  .floating-audio {
+    left: 15px;
+    bottom: 15px;
+    padding: 5px 10px;
+  }
+
+  .floating-audio audio {
+    max-width: 250px;
+    height: 35px;
+  }
+
+  /* --- Added Responsive Rules for New Sections --- */
+  .zenith-hero-content h1 {
+    font-size: 3rem;
+  }
+
+  .zenith-hero-content p {
+    font-size: 1rem;
+  }
+
+  .zenith-sale-banner h2 {
+    font-size: 1.1rem;
+  }
+
+  .zenith-promo-card-overlay {
+    padding: 1.5rem;
+  }
+
+  .zenith-promo-card-overlay h3 {
+    font-size: 1.5rem;
+  }
+
+  .zenith-promo-card {
+    height: 400px;
+    /* Shorter card on mobile */
+  }
+
+  /* --- Added Responsive Rules for Brand Carousel --- */
+  .zenith-brand-item {
+    padding: 0 1.5rem;
+    /* Less space between logos on mobile */
+    font-size: 1.5rem;
+  }
+
+  .zenith-brand-carousel-container:before,
+  .zenith-brand-carousel-container:after {
+    width: 50px;
+    /* Smaller fades on mobile */
+  }
+
+
+}
+
+@media (max-width: 844px) {
+  .footer-col {
+    text-align: center;
+  }
+
+  .footer-col ul {
+    display: inline-block;
+    /* Keeps the list block centered */
+    text-align: left;
+    /* Aligns the text inside the list to the left */
+  }
+}
+
+@media (max-width: 576px) {
+  .zenith-hero-content h1 {
+    font-size: 2.5rem;
+  }
+
+  .zenith-hero-content .btn {
+    display: block;
+    margin: 10px 0 0 0 !important;
+  }
+
+  .display-5,
+  .display-4 {
+    /* This rule exists in your file, but let's ensure it's respected */
+    font-size: 2.2rem;
+  }
+
+  .zenith-hero-section {
+    /* Removed margin-top override, 100px from main rule will apply */
+    height: calc(90vh - 100px);
+  }
+}
